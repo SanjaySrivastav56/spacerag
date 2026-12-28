@@ -49,13 +49,8 @@ background:linear-gradient(120deg,#141c3acc,#0c1226aa)}
 .tabs button[aria-selected=true]{color:#a78bfa;border-bottom-color:#8b5cf6}
 .columns{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
 .columns[hidden]{display:none}
-details{border:1px solid #ffffff2b;border-radius:14px;background:#131c3b;margin-bottom:16px}
-details[open]{border-color:#8fc7ff}
-summary{cursor:pointer;padding:13px 18px;text-align:center;list-style:none}
-summary::-webkit-details-marker{display:none}
-.reply{margin:0 18px;padding:12px 0 14px;border-top:1px solid #ffffff1f;overflow-wrap:anywhere}
-.reply p{margin:0 0 8px;white-space:pre-line}
-.reply a,.reply span{display:block;font-size:.9rem}
+.q{display:block;width:100%;margin-bottom:16px;padding:13px 18px;border:1px solid #ffffff2b;border-radius:14px;background:#131c3b;color:inherit;font:inherit;cursor:pointer}
+.q:hover{border-color:#8fc7ff}
 .ask label{display:block;margin-bottom:6px}
 .ask input{width:100%;padding:13px 16px;border-radius:10px;border:1px solid #ffffff2b;background:#131c3b;color:inherit;font:inherit}
 .ask input:focus{outline:none;border-color:#8b5cf6}
@@ -73,9 +68,10 @@ summary::-webkit-details-marker{display:none}
 """
 
 SCRIPT = """
-const saved = [...document.querySelectorAll("details")].map(card => ({
-  question: card.querySelector("summary").textContent,
-  reply: card.querySelector(".reply")
+const saved = [...document.querySelectorAll(".q")].map(button => ({
+  button,
+  question: button.textContent,
+  reply: button.nextElementSibling.content.querySelector(".reply")
 }));
 const form = document.getElementById("ask");
 const input = document.getElementById("question");
@@ -88,16 +84,32 @@ function add(tag, text) {
   result.appendChild(node);
   return node;
 }
-function show(item) {
+let timer;
+function search(work) {
+  clearTimeout(timer);
   result.textContent = "";
+  add("span", "Searching the saved answers...");
+  timer = setTimeout(() => { result.textContent = ""; work(); }, 900);
+}
+function show(item) {
   add("strong", item.question);
   result.appendChild(item.reply.cloneNode(true));
 }
+function ask(item) {
+  input.value = item.question;
+  document.getElementById("try").scrollIntoView({behavior: "smooth"});
+  search(() => show(item));
+}
+saved.forEach(item => item.button.addEventListener("click", () => ask(item)));
 form.addEventListener("submit", event => {
   event.preventDefault();
   const typed = words(input.value);
+  clearTimeout(timer);
   result.textContent = "";
   if (!typed.size) { add("span", "Type a question, or pick one below."); return; }
+  search(() => answer(typed));
+});
+function answer(typed) {
   const ranked = saved.map(item => {
     const own = words(item.question);
     const shared = [...typed].filter(word => own.has(word)).length;
@@ -113,9 +125,9 @@ form.addEventListener("submit", event => {
     const button = add("button", entry.item.question);
     button.type = "button";
     button.className = "suggestion";
-    button.addEventListener("click", () => { input.value = entry.item.question; show(entry.item); });
+    button.addEventListener("click", () => ask(entry.item));
   });
-});
+}
 const tabs = document.querySelectorAll(".tabs button");
 tabs.forEach(tab => tab.addEventListener("click", () => {
   tabs.forEach(other => other.setAttribute("aria-selected", other === tab));
@@ -138,8 +150,8 @@ def source_links(text, pages):
 def question_card(item, pages):
     answer = item["answer"].replace(" | ", "\n")
     return (
-        f'<details name="answers"><summary>{escape(item["question"])}</summary>'
-        f'<div class="reply"><p>{escape(answer)}</p>{source_links(item["source"], pages)}</div></details>'
+        f'<button type="button" class="q">{escape(item["question"])}</button>'
+        f'<template><div class="reply"><p>{escape(answer)}</p>{source_links(item["source"], pages)}</div></template>'
     )
 
 
