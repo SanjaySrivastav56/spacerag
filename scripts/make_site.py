@@ -55,6 +55,8 @@ background:linear-gradient(120deg,#141c3acc,#0c1226aa)}
 .ask input{width:100%;padding:13px 16px;border-radius:10px;border:1px solid #ffffff2b;background:#131c3b;color:inherit;font:inherit}
 .ask input:focus{outline:none;border-color:#8b5cf6}
 .ask button{margin-top:12px;padding:11px 18px;border:0;border-radius:14px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;font:inherit;cursor:pointer}
+.ask button{transition:transform .15s,filter .15s}
+.ask button.pressed{transform:scale(.94);filter:brightness(1.45)}
 #result:empty{display:none}
 #result{margin-top:16px;border:1px solid #4ade8066;border-radius:18px;background:#111934cc;padding:16px 20px;overflow-wrap:anywhere}
 #result p{margin:6px 0 8px;white-space:pre-line}
@@ -95,12 +97,25 @@ function show(item) {
   add("strong", item.question);
   result.appendChild(item.reply.cloneNode(true));
 }
+const launch = form.querySelector("button");
 function ask(item) {
-  input.value = item.question;
+  clearTimeout(timer);
+  result.textContent = "";
+  input.value = "";
   document.getElementById("try").scrollIntoView({behavior: "smooth"});
-  search(() => show(item));
-}
-saved.forEach(item => item.button.addEventListener("click", () => ask(item)));
+  let length = 0;
+  const type = () => {
+    length += 2;
+    input.value = item.question.slice(0, length);
+    if (length < item.question.length) { timer = setTimeout(type, 25); return; }
+    timer = setTimeout(() => {
+      launch.classList.add("pressed");
+      setTimeout(() => launch.classList.remove("pressed"), 350);
+      form.requestSubmit();
+    }, 400);
+  };
+  timer = setTimeout(type, 500);
+}saved.forEach(item => item.button.addEventListener("click", () => ask(item)));
 form.addEventListener("submit", event => {
   event.preventDefault();
   const typed = words(input.value);
