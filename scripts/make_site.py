@@ -10,6 +10,11 @@ FEATURED = [
     "isro_chandrayaan3_brochure.pdf",
     "nasa_ingenuity_performance.pdf",
     "nasa_lro_overview.pdf",
+    "isro_aditya_l1_booklet.pdf",
+    "isro_pslv_c58_xposat.pdf",
+    "nasa_insight_edl.pdf",
+    "nasa_maven_trajectory.pdf",
+    "nasa_lcross_operations.pdf",
 ]
 
 STYLE = """
@@ -51,6 +56,16 @@ summary::-webkit-details-marker{display:none}
 .reply{margin:0 18px;padding:12px 0 14px;border-top:1px solid #ffffff1f;overflow-wrap:anywhere}
 .reply p{margin:0 0 8px;white-space:pre-line}
 .reply a,.reply span{display:block;font-size:.9rem}
+.ask label{display:block;margin-bottom:6px}
+.ask input{width:100%;padding:13px 16px;border-radius:10px;border:1px solid #ffffff2b;background:#131c3b;color:inherit;font:inherit}
+.ask input:focus{outline:none;border-color:#8b5cf6}
+.ask button{margin-top:12px;padding:11px 18px;border:0;border-radius:14px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:#fff;font:inherit;cursor:pointer}
+#result:empty{display:none}
+#result{margin-top:16px;border:1px solid #4ade8066;border-radius:18px;background:#111934cc;padding:16px 20px;overflow-wrap:anywhere}
+#result p{margin:6px 0 8px;white-space:pre-line}
+#result a,#result .reply span{display:block;font-size:.9rem}
+#result .reply{margin:0;border:0;padding:0}
+#result .suggestion{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid #ffffff2b;background:#131c3b;color:inherit;font:inherit;cursor:pointer}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .flow span{padding:8px 14px;border-radius:99px;border:1px solid #ffffff1f;background:#ffffff0a}
 @media (max-width:700px){.columns{grid-template-columns:1fr}.hero{flex-direction:column-reverse;align-items:flex-start;padding:22px}
@@ -58,6 +73,49 @@ summary::-webkit-details-marker{display:none}
 """
 
 SCRIPT = """
+const saved = [...document.querySelectorAll("details")].map(card => ({
+  question: card.querySelector("summary").textContent,
+  reply: card.querySelector(".reply")
+}));
+const form = document.getElementById("ask");
+const input = document.getElementById("question");
+const result = document.getElementById("result");
+const ignored = new Set("a an and are at be by did do does for from how i in is it its many much of on or s tell me the there this to was were what when where which who why with will was about please".split(" "));
+const words = text => new Set((text.toLowerCase().match(/[a-z0-9]+/g) || []).filter(word => !ignored.has(word)));
+function add(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  result.appendChild(node);
+  return node;
+}
+function show(item) {
+  result.textContent = "";
+  add("strong", item.question);
+  result.appendChild(item.reply.cloneNode(true));
+}
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const typed = words(input.value);
+  result.textContent = "";
+  if (!typed.size) { add("span", "Type a question, or pick one below."); return; }
+  const ranked = saved.map(item => {
+    const own = words(item.question);
+    const shared = [...typed].filter(word => own.has(word)).length;
+    return {item, shared, inside: shared === typed.size, cover: shared / own.size};
+  }).sort((a, b) => b.cover - a.cover || b.shared - a.shared);
+  const match = ranked.find(entry => entry.inside && entry.cover >= 0.6);
+  if (match) { show(match.item); return; }
+  add("strong", "No saved answer for that question.");
+  add("p", "This website only holds saved answers. The app on a computer can answer new questions.");
+  const close = ranked.filter(entry => entry.shared).slice(0, 3);
+  if (close.length) add("span", "Did you mean:");
+  close.forEach(entry => {
+    const button = add("button", entry.item.question);
+    button.type = "button";
+    button.className = "suggestion";
+    button.addEventListener("click", () => { input.value = entry.item.question; show(entry.item); });
+  });
+});
 const tabs = document.querySelectorAll(".tabs button");
 tabs.forEach(tab => tab.addEventListener("click", () => {
   tabs.forEach(other => other.setAttribute("aria-selected", other === tab));
@@ -99,6 +157,7 @@ def main():
         )
         hidden = "" if number == 0 else " hidden"
         panels += f'<div class="columns" role="tabpanel" id="group{number}"{hidden}>{columns}</div>'
+    options = "".join(f'<option value="{escape(item["question"])}">' for items in sheet.values() for item in items)
     documents = "".join(
         f'<li><a href="{escape(by_file[f]["page"])}">{escape(by_file[f]["title"])}</a> '
         f'<span class="muted">({by_file[f]["agency"]})</span></li>'
@@ -120,8 +179,16 @@ def main():
 <span class="pill">19 documents</span><span class="pill">1,345 passages</span><span class="pill">NASA and ISRO</span><br>
 <a class="button main" href="#try">Pick a question</a><a class="button" href="{REPO}">Source code</a><a class="button" href="{REPO}#readme">Setup guide</a></div>
 <div class="orbit" aria-hidden="true"><div class="ring outer"></div><div class="ring"></div><div class="planet"></div></div></div>
-<h2 id="try">Not sure what to ask? Pick one</h2>
-<p class="muted">Saved answers from the app. To type your own question, run the app on a computer.</p>
+<h2 id="try">Pick a question</h2>
+<form class="ask" id="ask">
+<label for="question">Your question</label>
+<input id="question" list="saved" autocomplete="off" placeholder="Type a question, or choose a frequently asked one">
+<datalist id="saved">{options}</datalist>
+<button type="submit">Launch search</button>
+</form>
+<div id="result" aria-live="polite"></div>
+<h2>Not sure what to ask? Pick one</h2>
+<p class="muted">These are saved answers from the app.</p>
 <div class="tabs" role="tablist">{tabs}</div>
 {panels}
 <h2>How it works</h2>
