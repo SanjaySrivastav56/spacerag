@@ -1,0 +1,16 @@
+[server]
+address = "localhost"
+maxUploadSize = 80
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#8b5cf6"
+backgroundColor = "#070b17"
+secondaryBackgroundColor = "#111934"
+textColor = "#e8ecf8"

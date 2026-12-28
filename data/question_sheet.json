@@ -1,0 +1,110 @@
+{
+  "Mars": [
+    {
+      "question": "When did the Mars Orbiter Spacecraft successfully enter orbit around Mars?",
+      "answer": "On September 24, 2014",
+      "source": "Illustrated Book on Mars Orbiter Mission, page 11"
+    },
+    {
+      "question": "On what date did the InSight lander touch down on Mars?",
+      "answer": "On November 26, 2018, the Interior Exploration using Seismic Investigations, Geodesy and Heat Transport (InSight) lander successfully touched down on the surface of Mars.",
+      "source": "InSight Entry, Descent and Landing Pre-Flight Performance Predictions, page 1"
+    },
+    {
+      "question": "What is the mass of the Ingenuity Mars helicopter?",
+      "answer": "The mass of the Ingenuity Mars helicopter is 1.8 kg.",
+      "source": "Hover and Forward Flight Performance Modeling of the Ingenuity Mars Helicopter, page 2"
+    },
+    {
+      "question": "What is the rotor diameter of the Ingenuity helicopter?",
+      "answer": "The rotor diameter of the Ingenuity helicopter is 1.21 m.",
+      "source": "Hover and Forward Flight Performance Modeling of the Ingenuity Mars Helicopter, page 2"
+    },
+    {
+      "question": "What elliptical orbit around Mars was the Mars Orbiter Mission designed for?",
+      "answer": "366 km x 80000 km",
+      "source": "PSLV-C25 Mars Orbiter Mission Publication, page 6"
+    },
+    {
+      "question": "What delta-V was planned for the MAVEN Mars orbit insertion maneuver?",
+      "answer": "MAVEN will perform a designed pitched-over capture maneuver with a nominal thrust of 1321N, imparting a delta-V (tl.V) of approximately 1233 m/sec over 36 minutes to achieve a 35-hr capture orbit at 75\u00b0 inclination with a post-capture periapsis radius of 3779 km.",
+      "source": "Transfer Trajectory Design for the Mars Atmosphere and Volatile Evolution (MAVEN) Mission, page 14; Transfer Trajectory Design for the Mars Atmosphere and Volatile Evolution (MAVEN) Mission, page 1"
+    }
+  ],
+  "Moon": [
+    {
+      "question": "On what date did Chandrayaan-3 soft-land on the Moon?",
+      "answer": "On August 23, 2023",
+      "source": "ISRO Annual Report 2025-26, page 81"
+    },
+    {
+      "question": "What is the mass of the Chandrayaan-3 rover?",
+      "answer": "26 kg",
+      "source": "LVM3 M4 Chandrayaan-3 Brochure, page 4; LVM3 M4 Chandrayaan-3 Brochure, page 6"
+    },
+    {
+      "question": "When was the Lunar Reconnaissance Orbiter launched?",
+      "answer": "The Lunar Reconnaissance Orbiter (LRO) launched on June 18, 2009 from the Cape Canaveral Air Force Station.",
+      "source": "Launch and Commissioning of the Lunar Reconnaissance Orbiter (LRO), page 1"
+    },
+    {
+      "question": "Which lunar crater did LCROSS target?",
+      "answer": "Cabeus crater",
+      "source": "Flight Operations for the LCROSS Lunar Impactor Mission, page 1"
+    },
+    {
+      "question": "What was the dry mass of the Chandrayaan-3 propulsion module?",
+      "answer": "448.62 kg",
+      "source": "LVM3 M4 Chandrayaan-3 Brochure, page 4; LVM3 M4 Chandrayaan-3 Brochure, page 5"
+    },
+    {
+      "question": "What are the landing site coordinates given for the Chandrayaan-3 lander?",
+      "answer": "The landing site coordinates given for the Chandrayaan-3 lander are 69.367621 S, 32.348126 E.",
+      "source": "LVM3 M4 Chandrayaan-3 Brochure, page 4; LVM3 M4 Chandrayaan-3 Brochure, page 6"
+    }
+  ],
+  "Sun and stars": [
+    {
+      "question": "How many scientific payloads does Aditya-L1 carry?",
+      "answer": "seven",
+      "source": "Aditya-L1 Mission Booklet, page 7; Aditya-L1 Mission and Science Payloads, page 2; Aditya-L1 Mission and Science Payloads, page 9; Aditya-L1 Mission Booklet, page 5"
+    },
+    {
+      "question": "Where will the Aditya-L1 spacecraft be placed?",
+      "answer": "The Aditya-L1 spacecraft will be placed in a halo orbit around the Lagrangian point 1 (L1) of the Sun-Earth system, which is about 1.5 million km from the Earth.",
+      "source": "Aditya-L1 Mission Booklet, page 9; Aditya-L1 Mission Booklet, page 5; Aditya-L1 Mission and Science Payloads, page 6; Aditya-L1 Mission and Science Payloads, page 2"
+    },
+    {
+      "question": "What are the two payloads carried by XPoSat?",
+      "answer": "POLIX (Polarimeter Instrument in X-rays) and XSPECT (X-ray Spectroscopy and Timing)",
+      "source": "PSLV-C58 XPoSat Mission Brochure, page 5"
+    },
+    {
+      "question": "In what X-ray energy band does the POLIX payload measure polarisation?",
+      "answer": "The POLIX payload measures polarisation in the energy band 8-30keV emanating from about 50 potential cosmic sources through Thomson Scattering by POLIX payload.",
+      "source": "PSLV-C58 XPoSat Mission Brochure, page 5"
+    }
+  ],
+  "About this project": [
+    {
+      "question": "What is SpaceRAG?",
+      "answer": "SpaceRAG is a research assistant for space missions. It answers questions from NASA and ISRO documents and shows the document and page behind every answer.",
+      "source": "About SpaceRAG (project guide), page 1"
+    },
+    {
+      "question": "Which model does SpaceRAG use to write answers?",
+      "answer": "SpaceRAG writes answers with the qwen2.5:1.5b model running locally in Ollama.",
+      "source": "About SpaceRAG (project guide), page 2"
+    },
+    {
+      "question": "How does SpaceRAG find the right passages?",
+      "answer": "SpaceRAG turns passages and questions into embeddings and compares them with cosine similarity using NumPy.",
+      "source": "About SpaceRAG (project guide), page 2"
+    },
+    {
+      "question": "Why does SpaceRAG show page numbers?",
+      "answer": "A page number tells you which page of the PDF file the answer came from, so you can check it yourself.",
+      "source": "About SpaceRAG (project guide), page 3"
+    }
+  ]
+}

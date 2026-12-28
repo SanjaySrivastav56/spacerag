@@ -1,0 +1,30 @@
+{
+  "Mars": [
+    "When did the Mars Orbiter Spacecraft successfully enter orbit around Mars?",
+    "On what date did the InSight lander touch down on Mars?",
+    "What is the mass of the Ingenuity Mars helicopter?",
+    "What is the rotor diameter of the Ingenuity helicopter?",
+    "What elliptical orbit around Mars was the Mars Orbiter Mission designed for?",
+    "What delta-V was planned for the MAVEN Mars orbit insertion maneuver?"
+  ],
+  "Moon": [
+    "On what date did Chandrayaan-3 soft-land on the Moon?",
+    "What is the mass of the Chandrayaan-3 rover?",
+    "When was the Lunar Reconnaissance Orbiter launched?",
+    "Which lunar crater did LCROSS target?",
+    "What was the dry mass of the Chandrayaan-3 propulsion module?",
+    "What are the landing site coordinates given for the Chandrayaan-3 lander?"
+  ],
+  "Sun and stars": [
+    "How many scientific payloads does Aditya-L1 carry?",
+    "Where will the Aditya-L1 spacecraft be placed?",
+    "What are the two payloads carried by XPoSat?",
+    "In what X-ray energy band does the POLIX payload measure polarisation?"
+  ],
+  "About this project": [
+    "What is SpaceRAG?",
+    "Which model does SpaceRAG use to write answers?",
+    "How does SpaceRAG find the right passages?",
+    "Why does SpaceRAG show page numbers?"
+  ]
+}

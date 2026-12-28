@@ -1,0 +1,1203 @@
+[
+  {
+    "category": "factual",
+    "question": "When did the Mars Orbiter Spacecraft successfully enter orbit around Mars?",
+    "answerable": true,
+    "keywords": [
+      [
+        "september 24",
+        "24 september",
+        "24th september"
+      ],
+      [
+        "2014"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_mom_illustrated_book.pdf",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "file": "isro_annual_report_2025_26.pdf",
+        "pages": [
+          232
+        ]
+      }
+    ],
+    "id": "Q01",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "What was the estimated cost of India's Mars Orbiter Mission?",
+    "answerable": true,
+    "keywords": [
+      [
+        "450 crore",
+        "80 million"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_mom_illustrated_book.pdf",
+        "pages": [
+          11
+        ]
+      }
+    ],
+    "id": "Q02",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "On what date did Chandrayaan-3 soft-land on the Moon?",
+    "answerable": true,
+    "keywords": [
+      [
+        "august 23",
+        "23 august",
+        "23th august",
+        "august 023"
+      ],
+      [
+        "2023"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_annual_report_2025_26.pdf",
+        "pages": [
+          81,
+          239
+        ]
+      }
+    ],
+    "id": "Q03",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "On what date did the InSight lander touch down on Mars?",
+    "answerable": true,
+    "keywords": [
+      [
+        "november 26",
+        "26 november",
+        "26th november",
+        "november 026"
+      ],
+      [
+        "2018"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_insight_edl.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q04",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "When was the Lunar Reconnaissance Orbiter launched?",
+    "answerable": true,
+    "keywords": [
+      [
+        "june 18",
+        "18 june",
+        "18th june",
+        "june 018"
+      ],
+      [
+        "2009"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lro_commissioning.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "nasa_lro_overview.pdf",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "file": "nasa_lcross_operations.pdf",
+        "pages": [
+          1,
+          2,
+          3,
+          8
+        ]
+      }
+    ],
+    "id": "Q05",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "How long did the Artemis I mission last?",
+    "answerable": true,
+    "keywords": [
+      [
+        "25.5"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_artemis1_test_flight.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q06",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "What is the mass of the Ingenuity Mars helicopter?",
+    "answerable": true,
+    "keywords": [
+      [
+        "1.8 kg",
+        "1.8 kilogram"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_ingenuity_performance.pdf",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "id": "Q07",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "What was the cost cap of the LCROSS project?",
+    "answerable": true,
+    "keywords": [
+      [
+        "79"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lcross_operations.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q08",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "How many scientific payloads does Aditya-L1 carry?",
+    "answerable": true,
+    "keywords": [
+      [
+        "seven",
+        "7"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_aditya_l1_booklet.pdf",
+        "pages": [
+          5,
+          7
+        ]
+      },
+      {
+        "file": "isro_aditya_l1_payloads.pdf",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "id": "Q09",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "What was the lift-off mass of the LVM3-M4 vehicle that carried Chandrayaan-3?",
+    "answerable": true,
+    "keywords": [
+      [
+        "642"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "id": "Q10",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "What are the two payloads carried by XPoSat?",
+    "answerable": true,
+    "keywords": [
+      [
+        "polix"
+      ],
+      [
+        "xspect"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_pslv_c58_xposat.pdf",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "id": "Q11",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "On which launch vehicle was MAVEN planned to launch?",
+    "answerable": true,
+    "keywords": [
+      [
+        "atlas"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_maven_trajectory.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      }
+    ],
+    "id": "Q12",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "What delta-V was planned for the MAVEN Mars orbit insertion maneuver?",
+    "answerable": true,
+    "keywords": [
+      [
+        "1233"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_maven_trajectory.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q13",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "What is the rotor diameter of the Ingenuity helicopter?",
+    "answerable": true,
+    "keywords": [
+      [
+        "1.21"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_ingenuity_performance.pdf",
+        "pages": [
+          2,
+          3
+        ]
+      }
+    ],
+    "id": "Q14",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "What was the dry mass of the Chandrayaan-3 propulsion module?",
+    "answerable": true,
+    "keywords": [
+      [
+        "448.62"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "id": "Q15",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "In what X-ray energy band does the POLIX payload measure polarisation?",
+    "answerable": true,
+    "keywords": [
+      [
+        "8-30",
+        "8 to 30"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_pslv_c58_xposat.pdf",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "id": "Q16",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "What were the dimensions of the Mars Science Laboratory touchdown ellipse?",
+    "answerable": true,
+    "keywords": [
+      [
+        "19.1"
+      ],
+      [
+        "6.9"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_msl_edl_guidance.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q17",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "Where on the Mars 2020 entry vehicle are the MEDLI2 instruments embedded?",
+    "answerable": true,
+    "keywords": [
+      [
+        "heatshield",
+        "heat shield"
+      ],
+      [
+        "backshell"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_mars2020_entry_data.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q18",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "What elliptical orbit around Mars was the Mars Orbiter Mission designed for?",
+    "answerable": true,
+    "keywords": [
+      [
+        "366"
+      ],
+      [
+        "80000"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_pslv_c25_publication.pdf",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "id": "Q19",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "What are the landing site coordinates given for the Chandrayaan-3 lander?",
+    "answerable": true,
+    "keywords": [
+      [
+        "69.36"
+      ],
+      [
+        "32.3"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "id": "Q20",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "How large is the atmospheric density on Mars used in the Ingenuity performance study?",
+    "answerable": true,
+    "keywords": [
+      [
+        "0.017"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_ingenuity_performance.pdf",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "id": "Q21",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare the launch vehicles of NASA's MAVEN and ISRO's Mars Orbiter Mission.",
+    "answerable": true,
+    "keywords": [
+      [
+        "atlas"
+      ],
+      [
+        "pslv"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_maven_trajectory.pdf",
+        "pages": [
+          1,
+          3
+        ]
+      },
+      {
+        "file": "isro_pslv_c25_publication.pdf",
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "file": "isro_annual_report_2025_26.pdf",
+        "pages": [
+          232
+        ]
+      }
+    ],
+    "id": "Q22",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare the mass of NASA's Ingenuity helicopter with the mass of ISRO's Chandrayaan-3 rover.",
+    "answerable": true,
+    "keywords": [
+      [
+        "1.8"
+      ],
+      [
+        "26"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_ingenuity_performance.pdf",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "id": "Q23",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare the landing dates of NASA's InSight and ISRO's Chandrayaan-3.",
+    "answerable": true,
+    "keywords": [
+      [
+        "november 26",
+        "26 november"
+      ],
+      [
+        "august 23",
+        "23 august"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_insight_edl.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "isro_annual_report_2025_26.pdf",
+        "pages": [
+          239
+        ]
+      }
+    ],
+    "id": "Q24",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare the number of science instruments on NASA's LCROSS shepherding spacecraft and ISRO's Aditya-L1.",
+    "answerable": true,
+    "keywords": [
+      [
+        "nine",
+        "9"
+      ],
+      [
+        "seven",
+        "7"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lcross_operations.pdf",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "file": "isro_aditya_l1_booklet.pdf",
+        "pages": [
+          5,
+          7
+        ]
+      },
+      {
+        "file": "isro_aditya_l1_payloads.pdf",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "id": "Q25",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare the dry mass of NASA's Lunar Reconnaissance Orbiter with that of ISRO's Chandrayaan-3 propulsion module.",
+    "answerable": true,
+    "keywords": [
+      [
+        "810"
+      ],
+      [
+        "448.62"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lro_overview.pdf",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "id": "Q26",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare when NASA's LRO and ISRO's Chandrayaan-3 were launched.",
+    "answerable": true,
+    "keywords": [
+      [
+        "2009"
+      ],
+      [
+        "2023"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lro_commissioning.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "nasa_lro_overview.pdf",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "file": "isro_annual_report_2025_26.pdf",
+        "pages": [
+          239
+        ]
+      }
+    ],
+    "id": "Q27",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare the planned Mars arrival of NASA's MAVEN with the orbit insertion date of ISRO's Mars Orbiter Mission.",
+    "answerable": true,
+    "keywords": [
+      [
+        "september 22",
+        "22 september"
+      ],
+      [
+        "september 24",
+        "24 september"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_maven_trajectory.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "isro_mom_illustrated_book.pdf",
+        "pages": [
+          11
+        ]
+      },
+      {
+        "file": "isro_annual_report_2025_26.pdf",
+        "pages": [
+          232
+        ]
+      }
+    ],
+    "id": "Q28",
+    "verified_by_human": false
+  },
+  {
+    "category": "comparative",
+    "question": "Compare the Mars orbits planned for NASA's MAVEN capture and ISRO's Mars Orbiter Mission.",
+    "answerable": true,
+    "keywords": [
+      [
+        "35"
+      ],
+      [
+        "366"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_maven_trajectory.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "isro_pslv_c25_publication.pdf",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "id": "Q29",
+    "verified_by_human": false
+  },
+  {
+    "category": "cross-document",
+    "question": "Which spacecraft was co-launched with LCROSS, and on what date did that spacecraft launch?",
+    "answerable": true,
+    "keywords": [
+      [
+        "lunar reconnaissance orbiter",
+        "lro"
+      ],
+      [
+        "june 18",
+        "18 june"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lcross_operations.pdf",
+        "pages": [
+          1,
+          2,
+          3,
+          8
+        ]
+      },
+      {
+        "file": "nasa_lro_commissioning.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "nasa_lro_overview.pdf",
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "id": "Q30",
+    "verified_by_human": false
+  },
+  {
+    "category": "cross-document",
+    "question": "MEDLI2 builds on instrumentation flown on which earlier mission, and how close to its target did that mission land its rover?",
+    "answerable": true,
+    "keywords": [
+      [
+        "mars science laboratory",
+        "msl"
+      ],
+      [
+        "2 km",
+        "2 kilomet"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_mars2020_entry_data.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "nasa_msl_edl_guidance.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q31",
+    "verified_by_human": false
+  },
+  {
+    "category": "cross-document",
+    "question": "When was Artemis I launched and how many days did the mission last?",
+    "answerable": true,
+    "keywords": [
+      [
+        "november 16",
+        "16 november"
+      ],
+      [
+        "25"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_artemis1_trajectory.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "nasa_artemis1_test_flight.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q32",
+    "verified_by_human": false
+  },
+  {
+    "category": "cross-document",
+    "question": "What was the mass of the Mars Orbiter satellite and what was the estimated cost of its mission?",
+    "answerable": true,
+    "keywords": [
+      [
+        "1337"
+      ],
+      [
+        "450 crore",
+        "80 million"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_pslv_c25_publication.pdf",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "file": "isro_mom_illustrated_book.pdf",
+        "pages": [
+          11
+        ]
+      }
+    ],
+    "id": "Q33",
+    "verified_by_human": false
+  },
+  {
+    "category": "cross-document",
+    "question": "What is the mass of the Chandrayaan-3 lander and on what date did it land on the Moon?",
+    "answerable": true,
+    "keywords": [
+      [
+        "1749.86",
+        "1750"
+      ],
+      [
+        "august 23",
+        "23 august"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          6
+        ]
+      },
+      {
+        "file": "isro_annual_report_2025_26.pdf",
+        "pages": [
+          239
+        ]
+      }
+    ],
+    "id": "Q34",
+    "verified_by_human": false
+  },
+  {
+    "category": "cross-document",
+    "question": "From which rover was Ingenuity deployed, and what entry instrumentation suite does that rover's mission carry?",
+    "answerable": true,
+    "keywords": [
+      [
+        "perseverance"
+      ],
+      [
+        "medli2"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_ingenuity_performance.pdf",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "file": "nasa_mars2020_entry_data.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "Q35",
+    "verified_by_human": false
+  },
+  {
+    "category": "cross-document",
+    "question": "Who developed the VELC instrument on Aditya-L1 and how far from Earth is the L1 point?",
+    "answerable": true,
+    "keywords": [
+      [
+        "indian institute of astrophysics",
+        "iia"
+      ],
+      [
+        "1.5 million"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_aditya_l1_booklet.pdf",
+        "pages": [
+          5,
+          7
+        ]
+      },
+      {
+        "file": "isro_aditya_l1_payloads.pdf",
+        "pages": [
+          1,
+          2,
+          8
+        ]
+      }
+    ],
+    "id": "Q36",
+    "verified_by_human": false
+  },
+  {
+    "category": "multi-page",
+    "question": "What are the dry mass of the Chandrayaan-3 propulsion module and the mass of its lander?",
+    "answerable": true,
+    "keywords": [
+      [
+        "448.62"
+      ],
+      [
+        "1749.86"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "id": "Q37",
+    "verified_by_human": false
+  },
+  {
+    "category": "multi-page",
+    "question": "What was the separated mass of XPoSat and which two payloads does it carry?",
+    "answerable": true,
+    "keywords": [
+      [
+        "469"
+      ],
+      [
+        "polix"
+      ],
+      [
+        "xspect"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_pslv_c58_xposat.pdf",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "file": "isro_pslv_c58_xposat.pdf",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "id": "Q38",
+    "verified_by_human": false
+  },
+  {
+    "category": "multi-page",
+    "question": "What was the Mars Orbiter's mass at launch and what orbit around Mars was planned for it?",
+    "answerable": true,
+    "keywords": [
+      [
+        "1337"
+      ],
+      [
+        "366"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_pslv_c25_publication.pdf",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "file": "isro_pslv_c25_publication.pdf",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "id": "Q39",
+    "verified_by_human": false
+  },
+  {
+    "category": "multi-page",
+    "question": "Where will Aditya-L1 be placed and how long does the journey from launch take?",
+    "answerable": true,
+    "keywords": [
+      [
+        "l1",
+        "lagrang"
+      ],
+      [
+        "four months",
+        "4 months"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_aditya_l1_booklet.pdf",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "file": "isro_aditya_l1_booklet.pdf",
+        "pages": [
+          9
+        ]
+      },
+      {
+        "file": "isro_aditya_l1_payloads.pdf",
+        "pages": [
+          2,
+          6
+        ]
+      }
+    ],
+    "id": "Q40",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "How many astronauts were aboard Apollo 11?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q41",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What is the diameter of the James Webb Space Telescope's primary mirror?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q42",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What is the capital of France?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q43",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What was the total development cost of the Artemis I mission?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q44",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "How far is Voyager 1 from the Sun today?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q45",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What is the top driving speed of the Perseverance rover?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q46",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "How much thrust does the SpaceX Starship booster produce?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q47",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What is the average surface temperature of Jupiter's moon Europa?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q48",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "In what year was the Hubble Space Telescope launched?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q49",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What was the estimated cost of the Chandrayaan-3 mission?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "Q50",
+    "verified_by_human": false
+  }
+]

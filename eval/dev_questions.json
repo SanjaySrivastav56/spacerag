@@ -1,0 +1,213 @@
+[
+  {
+    "category": "factual",
+    "question": "How many flights had Ingenuity made on Mars as of December 2021?",
+    "answerable": true,
+    "keywords": [
+      [
+        "17"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_ingenuity_performance.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "D01",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "What is the mass of the Chandrayaan-3 rover?",
+    "answerable": true,
+    "keywords": [
+      [
+        "26"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "id": "D02",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "What was the lift-off mass of PSLV-C58?",
+    "answerable": true,
+    "keywords": [
+      [
+        "260"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_pslv_c58_xposat.pdf",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "id": "D03",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "Which lunar crater did LCROSS target?",
+    "answerable": true,
+    "keywords": [
+      [
+        "cabeus"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lcross_operations.pdf",
+        "pages": [
+          1,
+          2
+        ]
+      }
+    ],
+    "id": "D04",
+    "verified_by_human": false
+  },
+  {
+    "category": "factual",
+    "question": "When did Artemis I splash down?",
+    "answerable": true,
+    "keywords": [
+      [
+        "december 11",
+        "11 december",
+        "11th december",
+        "december 011"
+      ],
+      [
+        "2022"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_artemis1_trajectory.pdf",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "id": "D05",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "What is the height of the LVM3-M4 launch vehicle?",
+    "answerable": true,
+    "keywords": [
+      [
+        "43.5"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_chandrayaan3_brochure.pdf",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "id": "D06",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "How much fuel did LRO carry?",
+    "answerable": true,
+    "keywords": [
+      [
+        "894"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "nasa_lro_overview.pdf",
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "id": "D07",
+    "verified_by_human": false
+  },
+  {
+    "category": "technical",
+    "question": "Who developed the SUIT instrument?",
+    "answerable": true,
+    "keywords": [
+      [
+        "inter university",
+        "iucaa",
+        "inter-university"
+      ]
+    ],
+    "gold": [
+      {
+        "file": "isro_aditya_l1_booklet.pdf",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "file": "isro_aditya_l1_payloads.pdf",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "id": "D08",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "Who was the first person to walk on Mars?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "D09",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What is the price of bitcoin today?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "D10",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "How many moons does Neptune have?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "D11",
+    "verified_by_human": false
+  },
+  {
+    "category": "unanswerable",
+    "question": "What is the launch date of the Europa Clipper spacecraft?",
+    "answerable": false,
+    "keywords": [],
+    "gold": [],
+    "id": "D12",
+    "verified_by_human": false
+  }
+]

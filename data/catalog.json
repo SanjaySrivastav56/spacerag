@@ -1,0 +1,20 @@
+[
+  {"file": "isro_mom_illustrated_book.pdf", "agency": "ISRO", "mission": "Mars Orbiter Mission", "title": "Illustrated Book on Mars Orbiter Mission", "url": "https://www.isro.gov.in/media_isro/pdf/Missions/PSLVC25/Illustrated_Book_on_Mars_Orbiter_Mission.pdf", "page": "https://www.isro.gov.in/mission_PSLV_C25.html"},
+  {"file": "isro_pslv_c25_publication.pdf", "agency": "ISRO", "mission": "Mars Orbiter Mission", "title": "PSLV-C25 Mars Orbiter Mission Publication", "url": "https://www.isro.gov.in/media_isro/pdf/Missions/PSLVC25/publication_PSLVC25.pdf", "page": "https://www.isro.gov.in/mission_PSLV_C25.html"},
+  {"file": "isro_chandrayaan3_brochure.pdf", "agency": "ISRO", "mission": "Chandrayaan-3", "title": "LVM3 M4 Chandrayaan-3 Brochure", "url": "https://www.isro.gov.in/media_isro/pdf/Missions/LVM3/LVM3M4_Chandrayaan3_brochure.pdf", "page": "https://www.isro.gov.in/Chandrayaan3_Details.html"},
+  {"file": "isro_aditya_l1_booklet.pdf", "agency": "ISRO", "mission": "Aditya-L1", "title": "Aditya-L1 Mission Booklet", "url": "https://www.isro.gov.in/media_isro/pdf/Aditya_L1_Booklet.pdf", "page": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html"},
+  {"file": "isro_aditya_l1_payloads.pdf", "agency": "ISRO", "mission": "Aditya-L1", "title": "Aditya-L1 Mission and Science Payloads", "url": "https://www.isro.gov.in/media_isro/pdf/Aditya_L1_second_booklet.pdf", "page": "https://www.isro.gov.in/Aditya_L1-MissionDetails.html"},
+  {"file": "isro_annual_report_2025_26.pdf", "agency": "ISRO", "mission": "ISRO programmes", "title": "ISRO Annual Report 2025-26", "url": "https://www.isro.gov.in/media_isro/pdf/AnnualReport/Annual_Report_2025_26_Eng_29042026_Rev.pdf", "page": "https://www.isro.gov.in/AnnualReports.html"},
+  {"file": "isro_pslv_c58_xposat.pdf", "agency": "ISRO", "mission": "XPoSat", "title": "PSLV-C58 XPoSat Mission Brochure", "url": "https://www.isro.gov.in/media_isro/pdf/Missions/PSLV_C58/PSLV_C58_Brochure.pdf", "page": "https://www.isro.gov.in/XPoSat.html"},
+  {"file": "nasa_maven_trajectory.pdf", "agency": "NASA", "mission": "MAVEN", "ntrs": "20160000802"},
+  {"file": "nasa_msl_edl_guidance.pdf", "agency": "NASA", "mission": "Mars Science Laboratory", "ntrs": "20120015817"},
+  {"file": "nasa_mars2020_entry_data.pdf", "agency": "NASA", "mission": "Mars 2020", "ntrs": "20160000694"},
+  {"file": "nasa_ingenuity_performance.pdf", "agency": "NASA", "mission": "Ingenuity", "ntrs": "20210026235"},
+  {"file": "nasa_insight_edl.pdf", "agency": "NASA", "mission": "InSight", "ntrs": "20200002908"},
+  {"file": "nasa_lro_overview.pdf", "agency": "NASA", "mission": "Lunar Reconnaissance Orbiter", "ntrs": "20180000056"},
+  {"file": "nasa_lro_commissioning.pdf", "agency": "NASA", "mission": "Lunar Reconnaissance Orbiter", "ntrs": "20100014880"},
+  {"file": "nasa_lcross_operations.pdf", "agency": "NASA", "mission": "LCROSS", "ntrs": "20100026403"},
+  {"file": "nasa_lcross_water.pdf", "agency": "NASA", "mission": "LCROSS", "ntrs": "20100010228"},
+  {"file": "nasa_artemis1_test_flight.pdf", "agency": "NASA", "mission": "Artemis I", "ntrs": "20230012789"},
+  {"file": "nasa_artemis1_trajectory.pdf", "agency": "NASA", "mission": "Artemis I", "ntrs": "20230010149"}
+]
