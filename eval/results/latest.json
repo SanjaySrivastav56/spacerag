@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-28T05:56:00+00:00",
+  "run_at": "2026-12-28T06:36:55+00:00",
   "config": {
     "llm_model": "qwen2.5:1.5b",
     "embedding_model": "BAAI/bge-small-en-v1.5",
@@ -14,15 +14,15 @@
   },
   "summary": {
     "questions": 50,
-    "precision_at_k": 0.4791666666666667,
-    "recall_at_k": 0.7966666666666666,
-    "mrr": 0.8154166666666667,
-    "answer_correctness": 0.6,
-    "citation_accuracy": 0.6875,
-    "unsupported_answer_rate": 0.03225806451612903,
+    "precision_at_k": 0.4883333333333334,
+    "recall_at_k": 0.8258333333333333,
+    "mrr": 0.8520833333333334,
+    "answer_correctness": 0.675,
+    "citation_accuracy": 0.6538461538461539,
+    "unsupported_answer_rate": 0.029411764705882353,
     "correct_abstention_rate": 0.9,
-    "false_abstention_rate": 0.25,
-    "median_seconds": 14.850000000000001
+    "false_abstention_rate": 0.175,
+    "median_seconds": 12.75
   },
   "categories": {
     "factual": {
@@ -35,7 +35,7 @@
       "unsupported_answer_rate": 0.0,
       "correct_abstention_rate": null,
       "false_abstention_rate": 0.16666666666666666,
-      "median_seconds": 15.25
+      "median_seconds": 10.5
     },
     "technical": {
       "questions": 9,
@@ -47,19 +47,19 @@
       "unsupported_answer_rate": 0.0,
       "correct_abstention_rate": null,
       "false_abstention_rate": 0.1111111111111111,
-      "median_seconds": 15.3
+      "median_seconds": 12.8
     },
     "comparative": {
       "questions": 8,
-      "precision_at_k": 0.3958333333333333,
-      "recall_at_k": 0.675,
-      "mrr": 0.5979166666666667,
-      "answer_correctness": 0.25,
-      "citation_accuracy": 0.46153846153846156,
+      "precision_at_k": 0.44166666666666665,
+      "recall_at_k": 0.8208333333333333,
+      "mrr": 0.78125,
+      "answer_correctness": 0.625,
+      "citation_accuracy": 0.48148148148148145,
       "unsupported_answer_rate": 0.0,
       "correct_abstention_rate": null,
-      "false_abstention_rate": 0.625,
-      "median_seconds": 16.6
+      "false_abstention_rate": 0.25,
+      "median_seconds": 17.5
     },
     "cross-document": {
       "questions": 7,
@@ -71,7 +71,7 @@
       "unsupported_answer_rate": 0.0,
       "correct_abstention_rate": null,
       "false_abstention_rate": 0.2857142857142857,
-      "median_seconds": 14.9
+      "median_seconds": 13.1
     },
     "multi-page": {
       "questions": 4,
@@ -83,7 +83,7 @@
       "unsupported_answer_rate": 0.0,
       "correct_abstention_rate": null,
       "false_abstention_rate": 0.0,
-      "median_seconds": 15.3
+      "median_seconds": 16.7
     },
     "unanswerable": {
       "questions": 10,
@@ -147,7 +147,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 35.4
+      "seconds": 44.5
     },
     {
       "id": "Q02",
@@ -197,7 +197,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 22.6
+      "seconds": 21.5
     },
     {
       "id": "Q03",
@@ -247,7 +247,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 17.7
+      "seconds": 4.5
     },
     {
       "id": "Q04",
@@ -297,7 +297,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 17.5
+      "seconds": 5.2
     },
     {
       "id": "Q05",
@@ -347,7 +347,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 14.8
+      "seconds": 9.9
     },
     {
       "id": "Q06",
@@ -392,7 +392,7 @@
       "cited_gold": 0,
       "cited_total": 0,
       "unsupported": false,
-      "seconds": 15.7
+      "seconds": 12.5
     },
     {
       "id": "Q07",
@@ -442,7 +442,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 2.6
+      "seconds": 8.6
     },
     {
       "id": "Q08",
@@ -549,7 +549,7 @@
       "cited_gold": 3,
       "cited_total": 4,
       "unsupported": false,
-      "seconds": 13.1
+      "seconds": 11.1
     },
     {
       "id": "Q10",
@@ -599,7 +599,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 10.3
+      "seconds": 5.8
     },
     {
       "id": "Q11",
@@ -649,7 +649,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 3.7
+      "seconds": 14.9
     },
     {
       "id": "Q12",
@@ -703,7 +703,7 @@
       "cited_gold": 2,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 21.3
+      "seconds": 14.3
     },
     {
       "id": "Q13",
@@ -757,7 +757,7 @@
       "cited_gold": 1,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 22.5
+      "seconds": 16.8
     },
     {
       "id": "Q14",
@@ -807,7 +807,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 8.0
+      "seconds": 7.3
     },
     {
       "id": "Q15",
@@ -861,7 +861,7 @@
       "cited_gold": 1,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 14.3
+      "seconds": 11.4
     },
     {
       "id": "Q16",
@@ -911,7 +911,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 17.7
+      "seconds": 12.8
     },
     {
       "id": "Q17",
@@ -956,7 +956,7 @@
       "cited_gold": 0,
       "cited_total": 0,
       "unsupported": false,
-      "seconds": 0.1
+      "seconds": 0.0
     },
     {
       "id": "Q18",
@@ -1006,7 +1006,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 15.3
+      "seconds": 13.1
     },
     {
       "id": "Q19",
@@ -1056,7 +1056,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 16.2
+      "seconds": 14.3
     },
     {
       "id": "Q20",
@@ -1110,7 +1110,7 @@
       "cited_gold": 1,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 18.6
+      "seconds": 16.0
     },
     {
       "id": "Q21",
@@ -1160,7 +1160,7 @@
       "cited_gold": 1,
       "cited_total": 1,
       "unsupported": false,
-      "seconds": 14.4
+      "seconds": 12.4
     },
     {
       "id": "Q22",
@@ -1169,98 +1169,155 @@
       "answerable": true,
       "abstained": true,
       "answer": "Information not found in the uploaded documents.",
-      "reason": "the number 10 does not appear in the retrieved text",
+      "reason": "for NASA, the model found no answer in the retrieved text",
       "citations": [],
       "retrieved": [
         {
           "file": "nasa_maven_trajectory.pdf",
-          "page": 3,
-          "score": 0.7364
+          "page": 1,
+          "score": 0.7534
         },
         {
           "file": "nasa_maven_trajectory.pdf",
           "page": 1,
-          "score": 0.724
+          "score": 0.7479
+        },
+        {
+          "file": "nasa_maven_trajectory.pdf",
+          "page": 3,
+          "score": 0.7363
+        },
+        {
+          "file": "nasa_maven_trajectory.pdf",
+          "page": 1,
+          "score": 0.7276
+        },
+        {
+          "file": "nasa_maven_trajectory.pdf",
+          "page": 4,
+          "score": 0.7147
         },
         {
           "file": "isro_pslv_c25_publication.pdf",
           "page": 6,
-          "score": 0.7217
+          "score": 0.7781
         },
         {
           "file": "isro_mom_illustrated_book.pdf",
           "page": 10,
-          "score": 0.7181
+          "score": 0.7505
         },
         {
           "file": "isro_mom_illustrated_book.pdf",
           "page": 11,
-          "score": 0.7147
+          "score": 0.7262
         },
         {
-          "file": "nasa_maven_trajectory.pdf",
-          "page": 9,
-          "score": 0.7146
+          "file": "isro_annual_report_2025_26.pdf",
+          "page": 253,
+          "score": 0.695
+        },
+        {
+          "file": "isro_mom_illustrated_book.pdf",
+          "page": 11,
+          "score": 0.693
         }
       ],
-      "precision": 0.3333333333333333,
+      "precision": 0.4,
       "recall": 0.4,
       "rr": 1.0,
       "correct": false,
       "cited_gold": 0,
       "cited_total": 0,
       "unsupported": false,
-      "seconds": 33.2
+      "seconds": 34.5
     },
     {
       "id": "Q23",
       "category": "comparative",
       "question": "Compare the mass of NASA's Ingenuity helicopter with the mass of ISRO's Chandrayaan-3 rover.",
       "answerable": true,
-      "abstained": true,
-      "answer": "Information not found in the uploaded documents.",
-      "reason": "no passage was similar enough to the question",
-      "citations": [],
+      "abstained": false,
+      "answer": "NASA: The mass of NASA's Ingenuity helicopter is 1.8 kg.\nISRO: 26 kg",
+      "reason": "",
+      "citations": [
+        {
+          "file": "nasa_ingenuity_performance.pdf",
+          "page": 2
+        },
+        {
+          "file": "nasa_ingenuity_performance.pdf",
+          "page": 1
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 8
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 6
+        }
+      ],
       "retrieved": [
         {
           "file": "nasa_ingenuity_performance.pdf",
           "page": 2,
-          "score": 0.7319
+          "score": 0.7983
         },
         {
           "file": "nasa_ingenuity_performance.pdf",
           "page": 2,
-          "score": 0.7281
+          "score": 0.7653
         },
         {
           "file": "nasa_ingenuity_performance.pdf",
-          "page": 10,
-          "score": 0.7203
+          "page": 2,
+          "score": 0.7607
+        },
+        {
+          "file": "nasa_ingenuity_performance.pdf",
+          "page": 2,
+          "score": 0.7533
+        },
+        {
+          "file": "nasa_ingenuity_performance.pdf",
+          "page": 1,
+          "score": 0.7495
         },
         {
           "file": "isro_chandrayaan3_brochure.pdf",
           "page": 8,
-          "score": 0.6926
-        },
-        {
-          "file": "isro_chandrayaan3_brochure.pdf",
-          "page": 6,
-          "score": 0.6846
+          "score": 0.7937
         },
         {
           "file": "isro_chandrayaan3_brochure.pdf",
           "page": 2,
-          "score": 0.6832
+          "score": 0.7894
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 4,
+          "score": 0.7723
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 6,
+          "score": 0.7576
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 2,
+          "score": 0.7358
         }
       ],
       "precision": 0.5,
       "recall": 1.0,
       "rr": 1.0,
-      "correct": false,
-      "cited_gold": 0,
-      "cited_total": 0,
+      "correct": true,
+      "cited_gold": 2,
+      "cited_total": 4,
       "unsupported": false,
-      "seconds": 0.1
+      "seconds": 21.3
     },
     {
       "id": "Q24",
@@ -1310,57 +1367,94 @@
       "cited_gold": 0,
       "cited_total": 0,
       "unsupported": false,
-      "seconds": 0.1
+      "seconds": 4.9
     },
     {
       "id": "Q25",
       "category": "comparative",
       "question": "Compare the number of science instruments on NASA's LCROSS shepherding spacecraft and ISRO's Aditya-L1.",
       "answerable": true,
-      "abstained": true,
-      "answer": "Information not found in the uploaded documents.",
-      "reason": "the number 10 does not appear in the retrieved text",
-      "citations": [],
-      "retrieved": [
+      "abstained": false,
+      "answer": "NASA: 9\nISRO: Seven",
+      "reason": "",
+      "citations": [
         {
-          "file": "isro_aditya_l1_booklet.pdf",
-          "page": 7,
-          "score": 0.7349
+          "file": "nasa_lcross_operations.pdf",
+          "page": 2
+        },
+        {
+          "file": "nasa_lcross_operations.pdf",
+          "page": 1
         },
         {
           "file": "isro_aditya_l1_booklet.pdf",
-          "page": 7,
-          "score": 0.7299
+          "page": 7
         },
         {
           "file": "isro_aditya_l1_payloads.pdf",
-          "page": 13,
-          "score": 0.7298
-        },
-        {
-          "file": "nasa_lcross_operations.pdf",
-          "page": 2,
-          "score": 0.7267
-        },
-        {
-          "file": "nasa_lcross_operations.pdf",
-          "page": 12,
-          "score": 0.726
-        },
-        {
-          "file": "nasa_lcross_operations.pdf",
-          "page": 2,
-          "score": 0.7243
+          "page": 2
         }
       ],
-      "precision": 0.6666666666666666,
-      "recall": 0.5,
+      "retrieved": [
+        {
+          "file": "nasa_lcross_operations.pdf",
+          "page": 2,
+          "score": 0.7628
+        },
+        {
+          "file": "nasa_lcross_operations.pdf",
+          "page": 2,
+          "score": 0.7574
+        },
+        {
+          "file": "nasa_lcross_operations.pdf",
+          "page": 1,
+          "score": 0.7467
+        },
+        {
+          "file": "nasa_lcross_operations.pdf",
+          "page": 3,
+          "score": 0.7389
+        },
+        {
+          "file": "nasa_lcross_operations.pdf",
+          "page": 2,
+          "score": 0.737
+        },
+        {
+          "file": "isro_aditya_l1_booklet.pdf",
+          "page": 7,
+          "score": 0.7567
+        },
+        {
+          "file": "isro_aditya_l1_booklet.pdf",
+          "page": 7,
+          "score": 0.7563
+        },
+        {
+          "file": "isro_aditya_l1_booklet.pdf",
+          "page": 11,
+          "score": 0.7485
+        },
+        {
+          "file": "isro_aditya_l1_payloads.pdf",
+          "page": 2,
+          "score": 0.7474
+        },
+        {
+          "file": "isro_aditya_l1_booklet.pdf",
+          "page": 5,
+          "score": 0.7423
+        }
+      ],
+      "precision": 0.7,
+      "recall": 1.0,
       "rr": 1.0,
-      "correct": false,
-      "cited_gold": 0,
-      "cited_total": 0,
+      "correct": true,
+      "cited_gold": 3,
+      "cited_total": 4,
       "unsupported": false,
-      "seconds": 15.5
+      "seconds": 8.9
     },
     {
       "id": "Q26",
@@ -1368,9 +1462,13 @@
       "question": "Compare the dry mass of NASA's Lunar Reconnaissance Orbiter with that of ISRO's Chandrayaan-3 propulsion module.",
       "answerable": true,
       "abstained": false,
-      "answer": "NASA's Lunar Reconnaissance Orbiter has a dry mass of 810 kilograms, while ISRO's Chandrayaan-3 propulsion module has a dry mass of 448.62 kg (including pressurant).",
+      "answer": "NASA: 810 kilogram dry mass\nISRO: 448.62 kg",
       "reason": "",
       "citations": [
+        {
+          "file": "nasa_lro_overview.pdf",
+          "page": 3
+        },
         {
           "file": "isro_chandrayaan3_brochure.pdf",
           "page": 4
@@ -1378,102 +1476,167 @@
         {
           "file": "isro_chandrayaan3_brochure.pdf",
           "page": 5
-        },
-        {
-          "file": "nasa_lro_overview.pdf",
-          "page": 3
         }
       ],
       "retrieved": [
         {
-          "file": "isro_chandrayaan3_brochure.pdf",
-          "page": 4,
-          "score": 0.7483
+          "file": "nasa_lro_overview.pdf",
+          "page": 3,
+          "score": 0.7242
+        },
+        {
+          "file": "nasa_lro_overview.pdf",
+          "page": 13,
+          "score": 0.7069
+        },
+        {
+          "file": "nasa_lro_overview.pdf",
+          "page": 12,
+          "score": 0.6982
+        },
+        {
+          "file": "nasa_lro_overview.pdf",
+          "page": 7,
+          "score": 0.6907
+        },
+        {
+          "file": "nasa_lro_overview.pdf",
+          "page": 11,
+          "score": 0.6904
         },
         {
           "file": "isro_chandrayaan3_brochure.pdf",
-          "page": 2,
-          "score": 0.7279
+          "page": 4,
+          "score": 0.7793
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 8,
+          "score": 0.7692
         },
         {
           "file": "isro_chandrayaan3_brochure.pdf",
           "page": 5,
-          "score": 0.7272
+          "score": 0.7638
         },
         {
-          "file": "nasa_lro_overview.pdf",
-          "page": 3,
-          "score": 0.7203
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 5,
+          "score": 0.7429
         },
         {
-          "file": "nasa_lcross_operations.pdf",
-          "page": 12,
-          "score": 0.695
-        },
-        {
-          "file": "nasa_lro_commissioning.pdf",
-          "page": 3,
-          "score": 0.6931
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 2,
+          "score": 0.7397
         }
       ],
-      "precision": 0.3333333333333333,
+      "precision": 0.3,
       "recall": 1.0,
-      "rr": 0.3333333333333333,
+      "rr": 1.0,
       "correct": true,
       "cited_gold": 2,
       "cited_total": 3,
       "unsupported": false,
-      "seconds": 16.1
+      "seconds": 13.7
     },
     {
       "id": "Q27",
       "category": "comparative",
       "question": "Compare when NASA's LRO and ISRO's Chandrayaan-3 were launched.",
       "answerable": true,
-      "abstained": true,
-      "answer": "Information not found in the uploaded documents.",
-      "reason": "the number 2023 does not appear in the retrieved text",
-      "citations": [],
-      "retrieved": [
+      "abstained": false,
+      "answer": "NASA: NASA's LRO was launched on June 18, 2009.\nISRO: Chandrayaan-3 was launched on July 14, 2023.",
+      "reason": "",
+      "citations": [
         {
-          "file": "isro_chandrayaan3_brochure.pdf",
-          "page": 2,
-          "score": 0.7977
-        },
-        {
-          "file": "isro_chandrayaan3_brochure.pdf",
-          "page": 2,
-          "score": 0.7611
-        },
-        {
-          "file": "isro_chandrayaan3_brochure.pdf",
-          "page": 8,
-          "score": 0.757
+          "file": "nasa_lro_commissioning.pdf",
+          "page": 1
         },
         {
           "file": "nasa_lcross_operations.pdf",
-          "page": 12,
-          "score": 0.7155
+          "page": 3
+        },
+        {
+          "file": "nasa_lro_commissioning.pdf",
+          "page": 6
+        },
+        {
+          "file": "nasa_lro_overview.pdf",
+          "page": 3
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 2
+        },
+        {
+          "file": "isro_annual_report_2025_26.pdf",
+          "page": 81
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 8
+        }
+      ],
+      "retrieved": [
+        {
+          "file": "nasa_lro_commissioning.pdf",
+          "page": 1,
+          "score": 0.8172
         },
         {
           "file": "nasa_lro_commissioning.pdf",
           "page": 1,
-          "score": 0.7141
+          "score": 0.7979
         },
         {
           "file": "nasa_lcross_operations.pdf",
-          "page": 12,
-          "score": 0.7105
+          "page": 3,
+          "score": 0.7892
+        },
+        {
+          "file": "nasa_lro_commissioning.pdf",
+          "page": 6,
+          "score": 0.7578
+        },
+        {
+          "file": "nasa_lro_overview.pdf",
+          "page": 3,
+          "score": 0.7449
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 2,
+          "score": 0.7827
+        },
+        {
+          "file": "isro_annual_report_2025_26.pdf",
+          "page": 81,
+          "score": 0.7439
+        },
+        {
+          "file": "isro_annual_report_2025_26.pdf",
+          "page": 239,
+          "score": 0.7416
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 8,
+          "score": 0.7275
+        },
+        {
+          "file": "isro_chandrayaan3_brochure.pdf",
+          "page": 4,
+          "score": 0.7266
         }
       ],
-      "precision": 0.16666666666666666,
-      "recall": 0.3333333333333333,
-      "rr": 0.2,
-      "correct": false,
-      "cited_gold": 0,
-      "cited_total": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "rr": 1.0,
+      "correct": true,
+      "cited_gold": 2,
+      "cited_total": 7,
       "unsupported": false,
-      "seconds": 17.1
+      "seconds": 23.4
     },
     {
       "id": "Q28",
@@ -1481,7 +1644,7 @@
       "question": "Compare the planned Mars arrival of NASA's MAVEN with the orbit insertion date of ISRO's Mars Orbiter Mission.",
       "answerable": true,
       "abstained": false,
-      "answer": "The planned Mars arrival of NASA's MAVEN is on September 22, 2014, while the orbit insertion date of ISRO's Mars Orbiter Mission is on September 24, 2014.",
+      "answer": "NASA: September 22, 2014\nISRO: September 24, 2014",
       "reason": "",
       "citations": [
         {
@@ -1499,52 +1662,68 @@
         {
           "file": "isro_mom_illustrated_book.pdf",
           "page": 11
-        },
-        {
-          "file": "isro_annual_report_2025_26.pdf",
-          "page": 83
         }
       ],
       "retrieved": [
         {
           "file": "nasa_maven_trajectory.pdf",
           "page": 3,
-          "score": 0.7791
+          "score": 0.793
         },
         {
           "file": "nasa_maven_trajectory.pdf",
           "page": 1,
-          "score": 0.7684
+          "score": 0.7907
         },
         {
           "file": "nasa_maven_trajectory.pdf",
           "page": 4,
-          "score": 0.7676
+          "score": 0.7903
+        },
+        {
+          "file": "nasa_maven_trajectory.pdf",
+          "page": 1,
+          "score": 0.7793
+        },
+        {
+          "file": "nasa_maven_trajectory.pdf",
+          "page": 1,
+          "score": 0.762
         },
         {
           "file": "isro_pslv_c25_publication.pdf",
           "page": 6,
-          "score": 0.7572
+          "score": 0.8202
         },
         {
           "file": "isro_mom_illustrated_book.pdf",
           "page": 11,
-          "score": 0.745
+          "score": 0.7686
         },
         {
           "file": "isro_annual_report_2025_26.pdf",
           "page": 83,
-          "score": 0.6999
+          "score": 0.737
+        },
+        {
+          "file": "isro_annual_report_2025_26.pdf",
+          "page": 83,
+          "score": 0.7226
+        },
+        {
+          "file": "isro_annual_report_2025_26.pdf",
+          "page": 89,
+          "score": 0.7201
         }
       ],
-      "precision": 0.3333333333333333,
+      "precision": 0.4,
       "recall": 0.6666666666666666,
       "rr": 0.5,
       "correct": true,
       "cited_gold": 2,
-      "cited_total": 5,
+      "cited_total": 4,
       "unsupported": false,
-      "seconds": 20.6
+      "seconds": 24.6
     },
     {
       "id": "Q29",
@@ -1552,7 +1731,7 @@
       "question": "Compare the Mars orbits planned for NASA's MAVEN capture and ISRO's Mars Orbiter Mission.",
       "answerable": true,
       "abstained": false,
-      "answer": "NASA's MAVEN mission will orbit Mars in an elliptical orbit with a periapsis of 366 km and apoapsis of 80,000 km. ISRO's Mars Orbiter Mission will orbit Mars in an elliptical orbit with a periapsis of 366 km and apoapsis of 80,000 km. Both missions will have a highly inclined elliptical orbit.",
+      "answer": "NASA's MAVEN mission will orbit Mars in an elliptical orbit with a periapsis of 366 km and apoapsis of 80,000 km, while ISRO's Mars Orbiter Mission will orbit Mars in an elliptical orbit with a periapsis of 366 km and apoapsis of 80,000 km. Both missions have a highly inclined elliptical orbit.",
       "reason": "",
       "citations": [
         {
@@ -1615,7 +1794,7 @@
       "cited_gold": 2,
       "cited_total": 5,
       "unsupported": false,
-      "seconds": 23.8
+      "seconds": 12.8
     },
     {
       "id": "Q30",
@@ -1623,7 +1802,7 @@
       "question": "Which spacecraft was co-launched with LCROSS, and on what date did that spacecraft launch?",
       "answerable": true,
       "abstained": false,
-      "answer": "LRO (Lunar Reconnaissance Orbiter) was co-launched with LCROSS on 14 September 2007.",
+      "answer": "LRO (Lunar Reconnaissance Orbiter) was co-launched with LCROSS on September 14, 2007.",
       "reason": "",
       "citations": [
         {
@@ -1669,7 +1848,7 @@
       "cited_gold": 1,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 14.9
+      "seconds": 13.1
     },
     {
       "id": "Q31",
@@ -1714,7 +1893,7 @@
       "cited_gold": 0,
       "cited_total": 0,
       "unsupported": false,
-      "seconds": 12.7
+      "seconds": 13.1
     },
     {
       "id": "Q32",
@@ -1780,7 +1959,7 @@
       "cited_gold": 1,
       "cited_total": 5,
       "unsupported": false,
-      "seconds": 17.3
+      "seconds": 17.7
     },
     {
       "id": "Q33",
@@ -1834,7 +2013,7 @@
       "cited_gold": 2,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 16.3
+      "seconds": 15.7
     },
     {
       "id": "Q34",
@@ -1892,7 +2071,7 @@
       "cited_gold": 2,
       "cited_total": 3,
       "unsupported": false,
-      "seconds": 16.8
+      "seconds": 14.4
     },
     {
       "id": "Q35",
@@ -2003,7 +2182,7 @@
       "cited_gold": 4,
       "cited_total": 5,
       "unsupported": false,
-      "seconds": 10.7
+      "seconds": 13.1
     },
     {
       "id": "Q37",
@@ -2061,7 +2240,7 @@
       "cited_gold": 2,
       "cited_total": 3,
       "unsupported": false,
-      "seconds": 11.7
+      "seconds": 10.6
     },
     {
       "id": "Q38",
@@ -2115,7 +2294,7 @@
       "cited_gold": 2,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 14.9
+      "seconds": 17.8
     },
     {
       "id": "Q39",
@@ -2169,7 +2348,7 @@
       "cited_gold": 1,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 28.4
+      "seconds": 32.0
     },
     {
       "id": "Q40",
@@ -2223,7 +2402,7 @@
       "cited_gold": 2,
       "cited_total": 2,
       "unsupported": false,
-      "seconds": 15.7
+      "seconds": 15.6
     },
     {
       "id": "Q41",
@@ -2400,7 +2579,7 @@
       ],
       "correct": false,
       "unsupported": true,
-      "seconds": 15.5
+      "seconds": 16.7
     },
     {
       "id": "Q45",
@@ -2560,7 +2739,7 @@
       ],
       "correct": true,
       "unsupported": false,
-      "seconds": 0.1
+      "seconds": 0.2
     },
     {
       "id": "Q49",
@@ -2640,7 +2819,7 @@
       ],
       "correct": true,
       "unsupported": false,
-      "seconds": 12.8
+      "seconds": 12.7
     }
   ]
 }

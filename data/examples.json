@@ -26,5 +26,10 @@
     "Which model does SpaceRAG use to write answers?",
     "How does SpaceRAG find the right passages?",
     "Why does SpaceRAG show page numbers?"
+  ],
+  "NASA vs ISRO": [
+    "Compare the mass of NASA's Ingenuity helicopter with the mass of ISRO's Chandrayaan-3 rover.",
+    "Compare the number of science instruments on NASA's LCROSS shepherding spacecraft and ISRO's Aditya-L1.",
+    "Compare the dry mass of NASA's Lunar Reconnaissance Orbiter with that of ISRO's Chandrayaan-3 propulsion module."
   ]
 }

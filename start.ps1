@@ -20,6 +20,7 @@ try {
         $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $desktop "SpaceRAG.lnk"))
         $shortcut.TargetPath = Join-Path $PSScriptRoot "SpaceRAG.bat"
         $shortcut.WorkingDirectory = $PSScriptRoot
+        $shortcut.IconLocation = Join-Path $PSScriptRoot "assets\spacerag.ico"
         $shortcut.Save()
     }
 

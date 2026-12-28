@@ -31,11 +31,14 @@ def _hits(library, order, scores, limit):
     return hits
 
 
-def retrieve(library, question, top_k):
+def retrieve(library, question, top_k, agency=None):
     if not library.chunks:
         return []
     scores = cosine(library.vectors, library.embedder.query(question))
     order = np.argsort(-scores, kind="stable")
+    if agency:
+        own = [i for i in order if library.documents[library.chunks[i]["doc"]]["agency"] == agency]
+        return _hits(library, own, scores, top_k)
     if not is_agency_comparison(question):
         return _hits(library, order, scores, top_k)
     share = (top_k + 1) // 2

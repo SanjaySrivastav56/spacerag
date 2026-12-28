@@ -6,7 +6,7 @@ Ask questions about NASA and ISRO mission documents and get answers with documen
 
 It runs on your own computer with a local Ollama model. No paid API, LangChain or LlamaIndex.
 
-**Project website:** https://sanjaysrivastav56.github.io/spacerag/ (description, results and recorded answers; it does not run the model)
+**Project website:** https://sanjaysrivastav56.github.io/spacerag/ (description and recorded answers; it does not run the model)
 
 ![SpaceRAG app](docs/screenshot.png)
 
@@ -44,7 +44,7 @@ flowchart LR
 | Embedding model | `BAAI/bge-small-en-v1.5` |
 | Chunks | up to 180 words, about 40 words overlap, never across pages |
 | Retrieval | top 5 by cosine similarity |
-| NASA against ISRO | searches each agency separately and requires a citation from both |
+| NASA against ISRO | splits the question in two, answers each from its own agency, and needs evidence for both |
 
 Page numbers are PDF page numbers, which can differ from printed ones.
 
@@ -64,22 +64,22 @@ python scripts\run_benchmark.py
 
 | Metric | Result | Meaning |
 |---|---|---|
-| Precision@5 | 48% | Share of the 5 retrieved passages that come from a correct page |
-| Recall@5 | 80% | Share of the correct pages that were retrieved |
-| MRR | 0.82 | How high the first correct passage ranks (1 is best) |
-| Answer correctness | 60% | Share of answerable questions whose answer contains the expected facts |
-| Citation accuracy | 69% | Share of citations that point to a correct page |
+| Precision@5 | 49% | Share of the 5 retrieved passages that come from a correct page |
+| Recall@5 | 83% | Share of the correct pages that were retrieved |
+| MRR | 0.85 | How high the first correct passage ranks (1 is best) |
+| Answer correctness | 68% | Share of answerable questions whose answer contains the expected facts |
+| Citation accuracy | 65% | Share of citations that point to a correct page |
 | Unsupported answers | 3% | Share of given answers with no correct page cited, or to unanswerable questions |
 | Correct abstention | 90% | Share of unanswerable questions that were refused |
-| False abstention | 25% | Share of answerable questions that were refused |
+| False abstention | 18% | Share of answerable questions that were refused |
 
-Median time was about 15 seconds per question, including instant refusals. Full results are in `eval/results/latest.json`.
+Median time was about 13 seconds per question, including instant refusals. Full results are in `eval/results/latest.json`.
 
 ![Correct outcome by question type](eval/results/categories.png)
 
 ### Where it fails
 
-- **NASA against ISRO comparisons are the weakest part: 7 of 8 failed.** The app requires a strong passage from both agencies, and one long comparison question often matches neither side strongly. Refusing is safer than guessing, but this needs work: search each half of the question separately.
+- **NASA against ISRO comparisons are still the weakest part.** The app now splits a comparison into one question per agency and answers each from that agency's documents. On 6 new answerable comparisons, not used to build the fix, correct answers went from 0 to 3, and all 3 unanswerable ones were still refused. In the 50-question benchmark, 5 of 8 comparisons are correct, but those questions were seen while building the fix, so read that as optimistic. The three new failures were a wrong date that passed the safety check, the wrong fact retrieved, and a rounded duration (26 days for 25.5). Results are in `eval/results/comparison_holdout.json`.
 - Some answerable questions fall just below the similarity threshold.
 - The small model sometimes copies a long paragraph and misses the asked fact, or gives a wrong date.
 - One unanswerable question got a reply saying the cost was "not specified" instead of the standard refusal.

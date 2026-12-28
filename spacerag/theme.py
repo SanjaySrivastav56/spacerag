@@ -38,7 +38,7 @@ header[data-testid="stHeader"] { background: transparent; }
 @media (prefers-reduced-motion: reduce) { .ring { animation: none; } }
 .card { border: 1px solid #ffffff1f; border-radius: 18px; padding: 18px 22px; background: #111934cc; margin-bottom: 12px; }
 .answer { border-color: #4ade8066; box-shadow: 0 0 40px #4ade801f; }
-.answer .text { font-size: 1.35rem; line-height: 1.5; }
+.answer .text { font-size: 1.35rem; line-height: 1.5; white-space: pre-line; }
 .refused { border-color: #fbbf2466; }
 .label { font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; color: #8d99bd; margin-bottom: 6px; }
 .badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .74rem; font-weight: 700; color: #07101f; }

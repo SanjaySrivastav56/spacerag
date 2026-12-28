@@ -106,5 +106,22 @@
       "answer": "A page number tells you which page of the PDF file the answer came from, so you can check it yourself.",
       "source": "About SpaceRAG (project guide), page 3"
     }
+  ],
+  "NASA vs ISRO": [
+    {
+      "question": "Compare the mass of NASA's Ingenuity helicopter with the mass of ISRO's Chandrayaan-3 rover.",
+      "answer": "NASA: The mass of NASA's Ingenuity helicopter is 1.8 kg. | ISRO: 26 kg",
+      "source": "Hover and Forward Flight Performance Modeling of the Ingenuity Mars Helicopter, page 2; Hover and Forward Flight Performance Modeling of the Ingenuity Mars Helicopter, page 1; LVM3 M4 Chandrayaan-3 Brochure, page 8; LVM3 M4 Chandrayaan-3 Brochure, page 6"
+    },
+    {
+      "question": "Compare the number of science instruments on NASA's LCROSS shepherding spacecraft and ISRO's Aditya-L1.",
+      "answer": "NASA: 9 | ISRO: Seven",
+      "source": "Flight Operations for the LCROSS Lunar Impactor Mission, page 2; Flight Operations for the LCROSS Lunar Impactor Mission, page 1; Aditya-L1 Mission Booklet, page 7; Aditya-L1 Mission and Science Payloads, page 2"
+    },
+    {
+      "question": "Compare the dry mass of NASA's Lunar Reconnaissance Orbiter with that of ISRO's Chandrayaan-3 propulsion module.",
+      "answer": "NASA: 810 kilogram dry mass | ISRO: 448.62 kg",
+      "source": "The Lunar Reconnaissance Orbiter (LRO) Mission Overview, page 3; LVM3 M4 Chandrayaan-3 Brochure, page 4; LVM3 M4 Chandrayaan-3 Brochure, page 5"
+    }
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "before": {
+    "answerable_correct": "0/6",
+    "unanswerable_refused": "3/3"
+  },
+  "after": {
+    "answerable_correct": "3/6",
+    "unanswerable_refused": "3/3"
+  }
+}

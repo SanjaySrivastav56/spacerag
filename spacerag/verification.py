@@ -43,5 +43,17 @@ def verify(question, draft, hits, min_support):
     return answer, cited, ""
 
 
+def valid_split(question, parts):
+    allowed = content_words(question)
+    for agency, part in zip(AGENCIES, parts):
+        other = AGENCIES[1 - AGENCIES.index(agency)]
+        words = content_words(part)
+        if not words or re.search(rf"\b{other}\b", part, re.I):
+            return False
+        if len(words & allowed) / len(words) < 0.7 or not numbers(part) <= numbers(question):
+            return False
+    return True
+
+
 def abstention(reason, hits):
     return {"answer": NOT_FOUND, "found": False, "citations": [], "hits": hits, "reason": reason}

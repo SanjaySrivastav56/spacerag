@@ -1,9 +1,9 @@
 from .config import Settings
 from .embeddings import Embedder
 from .generation import Ollama
-from .retrieval import has_evidence, retrieve
+from .retrieval import AGENCIES, has_evidence, is_agency_comparison, retrieve
 from .store import Library
-from .verification import abstention, verify
+from .verification import abstention, valid_split, verify
 
 
 class SpaceRag:
@@ -20,7 +20,26 @@ class SpaceRag:
         question = question.strip()
         if not question:
             return abstention("the question was empty", [])
-        hits = self.search(question)
+        if is_agency_comparison(question) and hasattr(self.llm, "split"):
+            parts = self.llm.split(question)
+            if valid_split(question, parts):
+                return self._compare(parts)
+        return self._answer(question, self.search(question))
+
+    def _compare(self, parts):
+        results = [
+            self._answer(part, retrieve(self.library, part, self.settings.top_k, agency))
+            for agency, part in zip(AGENCIES, parts)
+        ]
+        hits = [hit for result in results for hit in result["hits"]]
+        for agency, result in zip(AGENCIES, results):
+            if not result["found"]:
+                return abstention(f"for {agency}, {result['reason']}", hits)
+        answer = "\n".join(f"{agency}: {result['answer']}" for agency, result in zip(AGENCIES, results))
+        citations = [citation for result in results for citation in result["citations"]]
+        return {"answer": answer, "found": True, "citations": citations, "hits": hits, "reason": ""}
+
+    def _answer(self, question, hits):
         if not has_evidence(question, hits, self.settings.min_similarity):
             return abstention("no passage was similar enough to the question", hits)
         draft = self.llm.answer(question, hits)

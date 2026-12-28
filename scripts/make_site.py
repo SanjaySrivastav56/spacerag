@@ -1,20 +1,9 @@
 import json
-import shutil
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/SanjaySrivastav56/spacerag"
-METRICS = [
-    ("precision_at_k", "Precision@5"),
-    ("recall_at_k", "Recall@5"),
-    ("mrr", "MRR"),
-    ("answer_correctness", "Answer correctness"),
-    ("citation_accuracy", "Citation accuracy"),
-    ("unsupported_answer_rate", "Unsupported answers"),
-    ("correct_abstention_rate", "Correct refusals"),
-    ("false_abstention_rate", "Wrong refusals"),
-]
 
 STYLE = """
 :root{--line:#ffffff1f;--muted:#9aa6c8}
@@ -84,31 +73,16 @@ def recorded(report, sources):
     return items
 
 
-def percent(value):
-    return "n/a" if value is None else f"{value:.0%}"
-
 
 def main():
     report = json.loads((ROOT / "eval" / "results" / "latest.json").read_text(encoding="utf-8"))
     manifest = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))
     sources = {entry["file"]: entry for entry in manifest}
     items = recorded(report, sources)
-    for image in ("metrics.png", "categories.png"):
-        shutil.copy(ROOT / "eval" / "results" / image, ROOT / "docs" / image)
-    summary = report["summary"]
-    cards = "".join(
-        f'<div class="card"><div class="muted">{name}</div><div class="big">{percent(summary[key])}</div></div>'
-        for key, name in METRICS
-    )
     buttons = "".join(
         f'<button data-index="{index}" aria-pressed="false">{escape(item["question"])}</button>'
         for index, item in enumerate(items)
     )
-    rows = report["rows"]
-    failed = [r for r in rows if not r["correct"]]
-    refused_wrongly = sum(1 for r in failed if r["answerable"] and r["abstained"])
-    wrong = sum(1 for r in failed if r["answerable"] and not r["abstained"])
-    invented = sum(1 for r in failed if not r["answerable"])
     documents = "".join(
         f'<li><a href="{escape(e["page"])}">{escape(e["title"])}</a> <span class="muted">({e["agency"]})</span></li>'
         for e in manifest
@@ -138,20 +112,13 @@ def main():
 <div class="card"><b>Runs locally</b><br>Ollama and NumPy. No paid API or RAG framework.</div>
 </div>
 <h2 id="try">Try recorded answers</h2>
-<p class="muted">These are real answers recorded from the benchmark run, not a live model. This free website cannot run Ollama. Only questions answered correctly are listed here; the full results below include the failures.</p>
+<p class="muted">These are real answers recorded from the benchmark run, not a live model. This free website cannot run Ollama. Only questions answered correctly are listed here.</p>
 <div class="grid">
 <div class="questions">{buttons}</div>
 <div><div class="card" id="answer" aria-live="polite">Pick a question.</div></div>
 </div>
 <h2>How it works</h2>
 <div class="flow"><span>PDF</span>→<span>PyMuPDF with page numbers</span>→<span>Overlapping chunks</span>→<span>Embeddings</span>→<span>NumPy cosine search</span>→<span>Ollama</span>→<span>Citation check</span></div>
-<h2>Measured results</h2>
-<p class="muted">{summary["questions"]} questions, model {escape(report["config"]["llm_model"])}, run {report["run_at"][:10]}. Correctness is an automatic keyword check. The questions were drafted by an AI assistant and have not yet been verified by a person.</p>
-<div class="grid">{cards}</div>
-<p><img src="categories.png" alt="Correct outcome by question type"></p>
-<p>Of {len(rows)} questions, {len(failed)} failed: {refused_wrongly} answerable questions were refused, {wrong} were answered wrongly or incompletely, and {invented} unanswerable questions got an answer.</p>
-<h2>Run it yourself</h2>
-<p>Install Python 3.13 and Ollama, download the repository, then double-click <b>SpaceRAG.bat</b>.</p>
 <h2>Documents used</h2>
 <ul>{documents}</ul>
 <p class="muted">Documents belong to their publishers. This project is not affiliated with or endorsed by NASA or ISRO.</p>

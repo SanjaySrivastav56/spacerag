@@ -13,6 +13,7 @@ from spacerag.pdf import PdfError, extract_pages
 from spacerag.pipeline import SpaceRag
 from spacerag.preprocess import clean_page
 from spacerag.store import DuplicateDocument, Library, safe_name
+from spacerag.verification import valid_split
 
 
 class WordEmbedder:
@@ -172,3 +173,45 @@ def test_metrics():
     assert retrieval_scores(hits, {("a", 2), ("a", 3)}) == {"precision": 0.5, "recall": 0.5, "rr": 0.5}
     assert is_correct("It weighs 1,749 kg", [["1749"]])
     assert not is_correct("It weighs 17 kg", [["1749"]])
+
+
+class SplittingModel:
+    def __init__(self, parts):
+        self.parts = parts
+
+    def split(self, question):
+        return self.parts
+
+    def answer(self, question, hits):
+        value = "1749" if "lander" in question else "November"
+        return {"found": True, "answer": f"It is {value}.", "sources": [1]}
+
+
+COMPARISON = "Compare the NASA sample orbiter launch month with the ISRO test lander mass"
+PARTS = ("When was the NASA sample orbiter launched month?", "What is the ISRO test lander mass?")
+
+
+def comparison_rag(settings, parts, nasa_text=ORBITER):
+    rag = SpaceRag(settings, embedder=WordEmbedder(), llm=SplittingModel(parts))
+    rag.library.add_upload("nasa.pdf", make_pdf(nasa_text), "NASA")
+    rag.library.add_upload("isro.pdf", make_pdf(LANDER), "ISRO")
+    return rag
+
+
+def test_comparison_answers_each_agency_from_its_own_documents(settings):
+    result = comparison_rag(settings, PARTS).ask(COMPARISON)
+    assert result["answer"] == "NASA: It is November.\nISRO: It is 1749."
+    assert [c["agency"] for c in result["citations"]] == ["NASA", "ISRO"]
+
+
+def test_comparison_refuses_when_one_side_has_no_evidence(settings):
+    result = comparison_rag(settings, PARTS, nasa_text="Completely different words about gardens and cooking recipes today.").ask(COMPARISON)
+    assert result["answer"] == NOT_FOUND
+    assert result["reason"].startswith("for NASA")
+
+
+def test_split_that_invents_content_is_rejected():
+    assert valid_split(COMPARISON, PARTS)
+    assert not valid_split(COMPARISON, ("What is the Saturn moon Titan diameter?", PARTS[1]))
+    assert not valid_split(COMPARISON, (PARTS[1], PARTS[1].replace("ISRO", "NASA")))
+    assert not valid_split(COMPARISON, ("", ""))

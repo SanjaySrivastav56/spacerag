@@ -21,6 +21,25 @@ SCHEMA = {
 }
 
 
+SPLIT_SYSTEM = (
+    "You split a question that compares NASA and ISRO into two standalone questions. "
+    "The first asks only about the NASA item. The second asks only about the ISRO item. "
+    "Keep the exact words for the thing asked about, such as arrival, weight, engine or site. "
+    "Never replace them with a different property. Do not answer. "
+    "Example: 'Compare the power of NASA's Juno with the power of ISRO's AstroSat.' becomes "
+    "'What is the power of NASA's Juno?' and 'What is the power of ISRO's AstroSat?'. "
+    "Example: 'When was NASA's Galileo launched and what is the orbit of ISRO's Cartosat?' becomes "
+    "'When was NASA's Galileo launched?' and 'What is the orbit of ISRO's Cartosat?'. "
+    "Example: 'Compare the arrival dates of NASA's Dawn and ISRO's Chandrayaan-1.' becomes "
+    "'What was the arrival date of NASA's Dawn?' and 'What was the arrival date of ISRO's Chandrayaan-1?'."
+)
+SPLIT_SCHEMA = {
+    "type": "object",
+    "properties": {"nasa_question": {"type": "string"}, "isro_question": {"type": "string"}},
+    "required": ["nasa_question", "isro_question"],
+}
+
+
 class ModelUnavailable(RuntimeError):
     pass
 
@@ -48,12 +67,19 @@ class Ollama:
             raise ModelUnavailable(f"The model {wanted} is not installed. Run: ollama pull {wanted}")
 
     def answer(self, question, hits):
+        return self._generate(SYSTEM, build_prompt(question, hits), SCHEMA, {"found": False, "answer": "", "sources": []})
+
+    def split(self, question):
+        parts = self._generate(SPLIT_SYSTEM, question, SPLIT_SCHEMA, {})
+        return parts.get("nasa_question", ""), parts.get("isro_question", "")
+
+    def _generate(self, system, prompt, schema, fallback):
         self.check()
         body = {
             "model": self.settings.llm_model,
-            "system": SYSTEM,
-            "prompt": build_prompt(question, hits),
-            "format": SCHEMA,
+            "system": system,
+            "prompt": prompt,
+            "format": schema,
             "stream": False,
             "options": {
                 "temperature": 0,
@@ -71,4 +97,4 @@ class Ollama:
         try:
             return json.loads(text)
         except json.JSONDecodeError:
-            return {"found": False, "answer": "", "sources": []}
+            return fallback
