@@ -53,7 +53,7 @@ Repository state used for this book: commit `710e5ca`, branch `main`, 2026-12-28
 | `eval/results/metrics.png` | binary | generated chart | 7 |
 | `eval/results/categories.png` | binary | generated chart | 7 |
 
-All 46 are listed above. The book itself (`docs/zero-to-hero/`) is new and not yet committed.
+All 46 are listed above. The book itself (`docs/zero-to-hero/`) was added after these files and is not counted.
 
 ## Not tracked (created at run time)
 
