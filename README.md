@@ -86,7 +86,7 @@ Median time was about 13 seconds per question, including instant refusals. Full 
 
 Limits of these scores:
 
-- The questions were drafted by an AI assistant from the document text. **They have not yet been verified by a person.** Set `verified_by_human` to `true` in the file after checking each one.
+- The questions were drafted from the document text. **They have not yet been verified by a person.** Set `verified_by_human` to `true` in the file after checking each one.
 - Correctness is an automatic keyword match, so it can miss a wrong sentence that contains the right words, or reject a right answer worded differently.
 - Recall counts every listed page, including pages that repeat the same fact, so it reads lower than usefulness.
 - 50 questions on 18 documents is a small test.

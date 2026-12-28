@@ -207,7 +207,7 @@ def evaluation_tab():
     summary, config = report["summary"], report["config"]
     st.caption(
         f"Measured {report['run_at']} with {config['llm_model']} on {config['documents']} documents. "
-        "Correctness is an automatic keyword check. The questions were drafted by an AI assistant and still "
+        "Correctness is an automatic keyword check. The questions still "
         "need human verification."
     )
     columns = st.columns(4)
