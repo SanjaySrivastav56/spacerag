@@ -22,37 +22,18 @@ h2{margin-top:56px}
 .muted{color:var(--muted)}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .flow span{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#ffffff0a}
-.questions button{display:block;width:100%;text-align:left;margin:0 0 8px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#131c3b;color:inherit;font:inherit;cursor:pointer}
-.questions button:hover,.questions button[aria-pressed=true]{border-color:#8fc7ff}
-#answer{min-height:120px;border-color:#4ade8066}
+details{border:1px solid var(--line);border-radius:14px;background:#111934cc;margin:0 0 10px;overflow:hidden}
+details[open]{border-color:#8fc7ff}
+summary{cursor:pointer;padding:14px 18px;display:flex;justify-content:space-between;gap:16px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:#8fc7ff}
+details[open] summary::after{content:"\\2212"}
+.reply{margin:0 18px;padding:14px 0 16px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.reply p{margin:0 0 8px;white-space:pre-line}
+.reply a{display:block;font-size:.95rem}
 img{max-width:100%;border-radius:18px;border:1px solid var(--line)}
 pre{overflow:auto;background:#0b1124;border:1px solid var(--line);border-radius:12px;padding:14px}
 """
-
-SCRIPT = """
-const data = JSON.parse(document.getElementById("data").textContent);
-const box = document.getElementById("answer");
-function add(tag, text, parent) {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  (parent || box).appendChild(node);
-  return node;
-}
-document.querySelectorAll(".questions button").forEach(button => button.addEventListener("click", () => {
-  document.querySelectorAll(".questions button").forEach(other => other.setAttribute("aria-pressed", other === button));
-  const item = data[button.dataset.index];
-  box.textContent = "";
-  add("strong", item.question);
-  add("p", item.answer);
-  item.sources.forEach(source => {
-    const line = add("div", "");
-    const link = add("a", source.title + ", page " + source.page, line);
-    link.href = source.url;
-  });
-  box.scrollIntoView({block: "nearest", behavior: "smooth"});
-}));
-"""
-
 
 def recorded(report, sources):
     good = [r for r in report["rows"] if r["correct"] and not r["unsupported"]]
@@ -79,16 +60,17 @@ def main():
     manifest = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf-8"))
     sources = {entry["file"]: entry for entry in manifest}
     items = recorded(report, sources)
-    buttons = "".join(
-        f'<button data-index="{index}" aria-pressed="false">{escape(item["question"])}</button>'
-        for index, item in enumerate(items)
+    answers = "".join(
+        f'<details name="answers"><summary>{escape(item["question"])}</summary><div class="reply"><p>{escape(item["answer"])}</p>'
+        + "".join(f'<a href="{escape(s["url"])}">{escape(s["title"])}, page {s["page"]}</a>' for s in item["sources"])
+        + "</div></details>"
+        for item in items
     )
     documents = "".join(
         f'<li><a href="{escape(e["page"])}">{escape(e["title"])}</a> <span class="muted">({e["agency"]})</span></li>'
         for e in manifest
     )
     shot = '<p><img src="screenshot.png" alt="SpaceRAG app screen"></p>' if (ROOT / "docs" / "screenshot.png").exists() else ""
-    payload = json.dumps(items).replace("<", "\\u003c")
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -113,18 +95,13 @@ def main():
 </div>
 <h2 id="try">Try recorded answers</h2>
 <p class="muted">These are real answers recorded from the benchmark run, not a live model. This free website cannot run Ollama. Only questions answered correctly are listed here.</p>
-<div class="grid">
-<div class="questions">{buttons}</div>
-<div><div class="card" id="answer" aria-live="polite">Pick a question.</div></div>
-</div>
+{answers}
 <h2>How it works</h2>
 <div class="flow"><span>PDF</span>→<span>PyMuPDF with page numbers</span>→<span>Overlapping chunks</span>→<span>Embeddings</span>→<span>NumPy cosine search</span>→<span>Ollama</span>→<span>Citation check</span></div>
 <h2>Documents used</h2>
 <ul>{documents}</ul>
 <p class="muted">Documents belong to their publishers. This project is not affiliated with or endorsed by NASA or ISRO.</p>
 </main>
-<script type="application/json" id="data">{payload}</script>
-<script>{SCRIPT}</script>
 </body>
 </html>
 """
