@@ -6,7 +6,16 @@ Ask questions about NASA and ISRO mission documents and get answers with documen
 
 It runs on your own computer with a local Ollama model. No paid API, LangChain or LlamaIndex.
 
-**Project website:** https://sanjaysrivastav56.github.io/spacerag/ (description and recorded answers; it does not run the model)
+## 🚀 Live demo
+
+**SpaceRAG is live online.** Open it on a phone or computer, with nothing to install.
+
+[![Live demo](https://img.shields.io/badge/%F0%9F%9F%A2_LIVE-Open_SpaceRAG-7c3aed?style=for-the-badge)](https://spacerag-project.vercel.app)
+
+- **Live demo:** https://spacerag-project.vercel.app
+- **Backup link:** https://sanjaysrivastav56.github.io/spacerag/
+
+Tap a question to see its saved answer, with the document and page it came from. The online demo does not run the AI model. To ask your own questions, run the app on your computer using the steps below.
 
 ![SpaceRAG app](docs/screenshot.png)
 
