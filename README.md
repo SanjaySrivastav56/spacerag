@@ -1,121 +1,184 @@
-# SpaceRAG: space mission research assistant
+# SpaceRAG
 
-Ask questions about NASA and ISRO mission documents and get answers with document and page citations. If the documents do not give enough evidence, it replies:
+Ask questions about NASA and ISRO space missions, and see which document and page each answer came from.
 
-> Information not found in the uploaded documents.
+**Try it online:** [open the SpaceRAG website](https://spacerag-project.vercel.app). If that link does not open, use the [backup copy of the website](https://sanjaysrivastav56.github.io/spacerag/).
 
-It runs on your own computer with a local Ollama model. No paid API, LangChain or LlamaIndex.
+The website shows answers that were saved from the app. It does not run the AI model. To type your own questions, [run the app on your computer](#run-it-on-your-computer).
 
-## 🚀 Live demo
+![SpaceRAG home screen with a question box and ready-made questions](docs/images/app-home.png)
 
-**SpaceRAG is live online.** Open it on a phone or computer, with nothing to install.
+## Why this project is useful
 
-[![Live demo](https://img.shields.io/badge/%F0%9F%9F%A2_LIVE-Open_SpaceRAG-7c3aed?style=for-the-badge)](https://spacerag-project.vercel.app)
+Space mission reports are long. The ISRO Annual Report in this project is 262 pages, so finding one fact by hand takes time.
 
-- **Live demo:** https://spacerag-project.vercel.app
-- **Backup link:** https://sanjaysrivastav56.github.io/spacerag/
+A normal chatbot replies quickly, but it can make things up, and it is hard to check where its answer came from. SpaceRAG works differently:
 
-Tap a question to see its saved answer, with the document and page it came from. The online demo does not run the AI model. To ask your own questions, run the app on your computer using the steps below.
+- It searches only the documents in its library.
+- It shows the document name and page number, so you can check the answer yourself.
+- When it cannot find enough proof, it says so instead of guessing.
+- It runs on your own computer, with no paid AI service.
 
-![SpaceRAG app](docs/screenshot.png)
+It is meant for students and anyone curious about space who wants to check a fact against the original report.
 
-## Start it with one click (Windows)
+This method is called RAG (retrieval augmented generation). In simple words: first find the right text, then write the answer from that text.
 
-1. Install [Python 3.13](https://www.python.org/downloads/) and [Ollama](https://ollama.com/download). No Ollama account is needed.
-2. Double-click **SpaceRAG.bat**.
+## What you can do
 
-The app opens at http://localhost:8501. The first start downloads the model and documents and builds the index, so it needs the internet and several minutes. It also puts a SpaceRAG shortcut on your Desktop. Keep the black window open while you use the app.
+- Type a question, or click one of the ready-made questions.
+- Read the passage behind an answer and look at the original page.
+- Compare NASA and ISRO missions.
+- Add your own PDF reports, index them again or remove them.
+- See the test scores inside the app.
 
-Not sure what to ask? Open [SpaceRAG_Questions.pdf](SpaceRAG_Questions.pdf) or click an example in the app.
+## Screenshots
+
+### An answer with its source
+
+The answer comes with the document name, the page number and how closely the passage matched the question.
+
+![An answer about the InSight lander with its source document and page](docs/images/app-answer.png)
+
+### When the documents do not have the answer
+
+The documents here say nothing useful about the cost of Apollo 11, so the app does not guess.
+
+![The app replying that the information was not found](docs/images/app-not-found.png)
+
+### Document library
+
+You can see every document, filter by agency and upload your own PDF.
+
+![Library screen with an upload box and the list of documents](docs/images/app-library.png)
+
+### Website
+
+The online version lets you open saved answers without installing anything.
+
+![The online website showing a saved answer](docs/images/website.png)
 
 ## How it works
 
+1. The text is read from each PDF, one page at a time, so page numbers are kept.
+2. The text is cleaned and cut into small overlapping pieces.
+3. Each piece is turned into a list of numbers that stands for its meaning.
+4. Your question is turned into numbers in the same way, and the closest pieces are picked.
+5. A small AI model on your computer writes an answer using only those pieces.
+6. The answer is checked. If the check fails, you get "Information not found in the uploaded documents."
+
 ```mermaid
-flowchart LR
-    A[PDF] --> B[PyMuPDF text with page numbers]
-    B --> C[Cleaning]
-    C --> D[Overlapping chunks]
-    D --> E[bge-small embeddings]
-    E --> F[(NumPy index)]
-    Q[Question] --> G[Cosine similarity search]
-    F --> G
-    G --> H{Similar enough?}
-    H -- no --> N[Information not found]
-    H -- yes --> I[Ollama answers from the passages]
-    I --> J{Citation, numbers and words check}
-    J -- fail --> N
-    J -- pass --> K[Answer with page citations]
+flowchart TD
+    A[PDF files] --> B[Read text page by page]
+    B --> C[Clean and split into small pieces]
+    C --> D[(Saved search index)]
+    Q[Your question] --> E[Find the closest pieces]
+    D --> E
+    E --> F{Close enough?}
+    F -- No --> N[Information not found]
+    F -- Yes --> G[Model writes an answer]
+    G --> H{Does the answer pass the check?}
+    H -- No --> N
+    H -- Yes --> I[Answer with document and page]
 ```
 
-| Part | Choice |
+When you compare NASA and ISRO, the app splits your question into two parts. Each part is answered from that agency's own documents, and both must have proof.
+
+## Tools used
+
+| Tool | What it does here |
 |---|---|
-| Answer model | `qwen2.5:1.5b`, small enough for an 8 GB laptop |
-| Embedding model | `BAAI/bge-small-en-v1.5` |
-| Chunks | up to 180 words, about 40 words overlap, never across pages |
-| Retrieval | top 5 by cosine similarity |
-| NASA against ISRO | splits the question in two, answers each from its own agency, and needs evidence for both |
+| Python | The language the project is written in |
+| Streamlit | The app screens |
+| PyMuPDF | Reads text from PDF files |
+| Sentence Transformers (`BAAI/bge-small-en-v1.5`) | Turns text into numbers for searching |
+| NumPy | Stores those numbers and finds the closest matches |
+| Ollama (`qwen2.5:1.5b`) | Runs the answering model on your computer. It is small enough for an 8 GB laptop |
+| Matplotlib | Draws the score charts |
+| pytest | Runs the automated tests |
 
-Page numbers are PDF page numbers, which can differ from printed ones.
+The search and answer steps are written directly in Python, without LangChain or LlamaIndex.
 
-## Documents
+## Run it on your computer
 
-18 public documents: 7 from ISRO and 11 from NASA, plus a short project guide in `data/guide`. `data/sources.json` records each source link, publication date where known, size and checksum. The PDFs are downloaded, not stored in the repository.
+These steps are for Windows.
 
-## Evaluation
+1. Install [Python 3.13](https://www.python.org/downloads/). During setup, tick "Add python.exe to PATH".
+2. Install [Ollama](https://ollama.com/download). You do not need an Ollama account.
+3. Download this project: press the green **Code** button on GitHub, choose **Download ZIP** and unzip it.
+4. Double-click **SpaceRAG.bat**.
 
-50 questions in `eval/questions.json`: 12 factual, 9 technical, 8 comparative, 7 cross-document, 4 multi-page and 10 unanswerable. The similarity threshold was tuned on 12 separate questions in `eval/dev_questions.json`.
+The app opens in your browser at http://localhost:8501.
 
-```powershell
-python scripts\run_benchmark.py
-```
+The first start takes several minutes and needs the internet, because it downloads the models and documents and then builds the search index. It also adds a SpaceRAG shortcut to your Desktop. Keep the black window open while you use the app.
 
-### Measured results
+If you are not sure what to ask, open the [list of sample questions](SpaceRAG_Questions.pdf).
 
-| Metric | Result | Meaning |
-|---|---|---|
-| Precision@5 | 49% | Share of the 5 retrieved passages that come from a correct page |
-| Recall@5 | 83% | Share of the correct pages that were retrieved |
-| MRR | 0.85 | How high the first correct passage ranks (1 is best) |
-| Answer correctness | 68% | Share of answerable questions whose answer contains the expected facts |
-| Citation accuracy | 65% | Share of citations that point to a correct page |
-| Unsupported answers | 3% | Share of given answers with no correct page cited, or to unanswerable questions |
-| Correct abstention | 90% | Share of unanswerable questions that were refused |
-| False abstention | 18% | Share of answerable questions that were refused |
+## Documents used
 
-Median time was about 13 seconds per question, including instant refusals. Full results are in `eval/results/latest.json`.
+The library has 18 public documents (11 from NASA and 7 from ISRO) and a short guide about this project. See the [full list of sources](data/sources.json) with their official links. The NASA and ISRO PDF files are not stored here. The app downloads them on the first start.
 
-![Correct outcome by question type](eval/results/categories.png)
+## How well it works
 
-### Where it fails
+The app was tested with [50 questions](eval/questions.json). Some ask for a fact, some need more than one page or document, and 10 have no answer in the documents.
 
-- **NASA against ISRO comparisons are still the weakest part.** The app now splits a comparison into one question per agency and answers each from that agency's documents. On 6 new answerable comparisons, not used to build the fix, correct answers went from 0 to 3, and all 3 unanswerable ones were still refused. In the 50-question benchmark, 5 of 8 comparisons are correct, but those questions were seen while building the fix, so read that as optimistic. The three new failures were a wrong date that passed the safety check, the wrong fact retrieved, and a rounded duration (26 days for 25.5). Results are in `eval/results/comparison_holdout.json`.
-- Some answerable questions fall just below the similarity threshold.
-- The small model sometimes copies a long paragraph and misses the asked fact, or gives a wrong date.
-- One unanswerable question got a reply saying the cost was "not specified" instead of the standard refusal.
+| What was measured | Result |
+|---|---|
+| Answerable questions answered correctly | 68% |
+| Questions with no answer that were correctly refused | 90% |
+| Answerable questions that were wrongly refused | 18% |
+| Right pages found by the search (Recall@5) | 83% |
+| Picked pieces that came from a right page (Precision@5) | 49% |
+| How near the top the first right piece was (MRR, 1 is best) | 0.85 |
+| Citations that pointed to a right page | 65% |
+| Answers given without proper support | 3% |
 
-Limits of these scores:
+A typical question took about 13 seconds, counting the quick refusals. A full written answer usually takes 20 to 40 seconds on a laptop without a graphics card.
 
-- The questions were drafted from the document text. **They have not yet been verified by a person.** Set `verified_by_human` to `true` in the file after checking each one.
-- Correctness is an automatic keyword match, so it can miss a wrong sentence that contains the right words, or reject a right answer worded differently.
-- Recall counts every listed page, including pages that repeat the same fact, so it reads lower than usefulness.
-- 50 questions on 18 documents is a small test.
+![Chart of correct results for each type of question](eval/results/categories.png)
 
-## Tests
+Keep these points in mind when reading the scores:
 
-```powershell
-python -m pytest tests
-```
+- The test questions were drafted from the document text and have not yet been checked by a person.
+- Answers are marked by looking for key words, so some marks can be wrong.
+- 50 questions is a small test.
 
-## Known limits
+## Where it still struggles
 
-- Picture pages and scans are not read (no OCR).
+- **Comparing NASA and ISRO is the weakest part.** On 6 new comparison questions, correct answers went from 0 to 3 after a fix, and all 3 comparisons with no answer were still refused.
+- Sometimes it refuses a question even though the answer is in the documents.
+- The small model can copy a long paragraph and miss the fact you asked for, or give a wrong date.
+- Pages that are only pictures or scans cannot be read.
 - Tables are read as plain text and can lose their layout.
-- The safety checks reduce made-up answers but cannot prove an answer is right. Read the cited page.
-- Answers take roughly 20 to 40 seconds on a laptop without a graphics card.
 
-## More
+The checks reduce wrong answers but cannot remove them. For anything important, open the page and read it.
 
-- [Interview demo guide](docs/DEMO.md)
-- [Publishing, backup and maintenance](docs/DEPLOYMENT.md)
+## For developers
 
-Document content belongs to NASA, ISRO and the respective authors. This project is not affiliated with or endorsed by them.
+| Folder or file | What is inside |
+|---|---|
+| `app.py` | The app screens |
+| `spacerag/` | Reading, splitting, searching, answering and checking |
+| `scripts/` | Download the documents, build the index, run the tests on questions |
+| `data/` | Source list and sample questions |
+| `eval/` | Test questions and results |
+| `tests/` | Automated tests |
+| `docs/` | The website, guides and screenshots |
+
+After the first start, you can run the tests and the 50-question check from the project folder:
+
+```powershell
+& "$env:USERPROFILE\.venvs\spacerag\Scripts\python.exe" -m pytest tests
+```
+
+```powershell
+& "$env:USERPROFILE\.venvs\spacerag\Scripts\python.exe" scripts\run_benchmark.py
+```
+
+More guides:
+
+- [How to show this project in an interview](docs/DEMO.md)
+- [How to publish, back up and look after it](docs/DEPLOYMENT.md)
+
+## Credits
+
+The documents belong to NASA, ISRO and their authors. This project is not connected to or approved by either agency.
