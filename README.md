@@ -174,10 +174,7 @@ After the first start, you can run the tests and the 50-question check from the 
 & "$env:USERPROFILE\.venvs\spacerag\Scripts\python.exe" scripts\run_benchmark.py
 ```
 
-More guides:
-
-- [How to show this project in an interview](docs/DEMO.md)
-- [How to publish, back up and look after it](docs/DEPLOYMENT.md)
+There is also a short [guide to publishing and backup](docs/DEPLOYMENT.md).
 
 ## Credits
 
